@@ -12,6 +12,14 @@ export function createPageMetadata({ title, description, path }: PageMetadata): 
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, siteName: site.name, type: "website" },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      siteName: site.name,
+      type: "website",
+      // Setting openGraph here replaces the site-wide values, including the sharing picture.
+      images: { url: "/opengraph-image.png", width: 1200, height: 630 },
+    },
   };
 }

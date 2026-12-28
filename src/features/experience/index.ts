@@ -1,2 +1,2 @@
-export { ExperienceList } from "./components/ExperienceList";
-export type { Experience } from "./types";
+export { ExperienceTimeline } from "./components/ExperienceTimeline";
+export type { Education, Experience } from "./types";

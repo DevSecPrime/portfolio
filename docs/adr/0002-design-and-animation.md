@@ -1,0 +1,33 @@
+# ADR-0002: Design and animation
+
+- Status: Accepted
+- Date: 2026-12-28
+- Owner: Repository owner
+
+## Context
+
+The site should feel like a premium, anime-inspired experience and still load fast, read well and work for everyone.
+
+## Decision
+
+- **GSAP with ScrollTrigger** for everything tied to scrolling, and `@gsap/react` to clean it up.
+- **Lenis** to smooth the mouse wheel. GSAP's clock runs it, so there is one clock. Touch scrolling is untouched.
+- **Plain CSS** for the entrance of the opening and of project pages, because it starts with the first paint, and for
+  hovers and the project panels that stay in place (`position: sticky`).
+- **A small WebGL effect without a library** for the smoke in the opening, on large screens only.
+- Rules for when things may move live in `src/lib/motion.ts`. Content is never hidden without JavaScript.
+- **Fonts:** Dela Gothic One and Zen Kaku Gothic New (SIL Open Font License), stored in `src/app/fonts/` with only the
+  characters the site uses.
+- Design values, such as colors and sizes, live in `src/app/globals.css`.
+
+## Alternatives
+
+- Three.js and React Three Fiber: a large download for flat, drawn artwork. Can be reconsidered.
+- Motion: CSS and GSAP already cover every need.
+- PixiJS, Theatre.js, SplitType, Rive and Lottie: no use for them here.
+- `next/font/google`: these fonts have thousands of Japanese characters, which adds many font rules to the styles.
+
+## Consequences
+
+- GSAP uses its own free license, which allows commercial use but is not open source.
+- Text with characters outside the Latin set falls back to another font until the font files are extended.

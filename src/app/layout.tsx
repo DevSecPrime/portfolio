@@ -1,31 +1,64 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Container } from "@/components/ui/Container";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
+const dela = localFont({
+  src: "./fonts/dela-gothic-one-latin.woff2",
+  weight: "400",
+  variable: "--font-dela",
+});
+
+const zen = localFont({
+  src: [
+    { path: "./fonts/zen-kaku-gothic-new-400-latin.woff2", weight: "400" },
+    { path: "./fonts/zen-kaku-gothic-new-700-latin.woff2", weight: "700" },
+  ],
+  variable: "--font-zen",
+});
+
+// Holds only the decorative characters 水 炎 力 結.
+const delaMarks = localFont({
+  src: "./fonts/dela-gothic-one-marks.woff2",
+  weight: "400",
+  variable: "--font-dela-marks",
+  preload: false,
+});
+
+const title = `${site.name}, ${site.jobTitle}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl ?? "http://localhost:3000"),
-  title: { default: site.name, template: `%s | ${site.name}` },
+  title: { default: title, template: `%s | ${site.name}` },
   description: site.description,
+  openGraph: { title, description: site.description, siteName: site.name, type: "website" },
+  twitter: { card: "summary_large_image" },
   // Only the live site, which sets SITE_URL, may appear in search results.
   robots: siteUrl ? undefined : { index: false, follow: false },
 };
 
+export const viewport: Viewport = { themeColor: "#0b0c10" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${dela.variable} ${zen.variable} ${delaMarks.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only">
+        <a
+          href="#main"
+          className="sr-only z-50 bg-paper px-4 py-3 font-bold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
           Skip to main content
         </a>
         <Header />
-        <main id="main" className="flex-1 py-8">
-          <Container>{children}</Container>
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          {children}
         </main>
         <Footer />
+        <SmoothScroll />
       </body>
     </html>
   );

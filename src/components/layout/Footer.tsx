@@ -3,9 +3,11 @@ import { site } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="py-4">
+    <footer className="border-t border-ink-line bg-ink py-8 text-muted">
       <Container>
-        <p>{site.name}</p>
+        <p>
+          {site.fullName}, {site.jobTitle}
+        </p>
       </Container>
     </footer>
   );

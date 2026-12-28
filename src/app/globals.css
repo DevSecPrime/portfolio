@@ -1,1 +1,181 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0c10;
+  --color-ink-raised: #15171d;
+  --color-ink-line: #32353f;
+  --color-paper: #ede8dc;
+  --color-paper-line: #bfb8a6;
+  --color-muted: #aaa69b;
+  --color-muted-on-paper: #4c4942;
+  --color-water: #4fa3c7;
+  --color-water-deep: #1c5a78;
+  --color-flame: #e8743b;
+  --color-energy: #8e7bef;
+
+  --font-display: var(--font-dela), "Hiragino Sans", "Arial Black", sans-serif;
+  --font-body: var(--font-zen), system-ui, sans-serif;
+  --font-marks: var(--font-dela-marks), serif;
+
+  --text-title: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
+  --text-title--line-height: 1.04;
+  --text-hero: clamp(2.375rem, 1.2rem + 4.4vw, 5.25rem);
+  --text-hero--line-height: 1.02;
+
+  --ease-strike: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Large screens that are also tall enough to hold one whole project. */
+@custom-variant tall-desktop (@media (min-width: 1024px) and (min-height: 720px));
+
+@theme inline {
+  --color-accent: var(--accent);
+}
+
+/* One accent color per section. Anything inside can use the "accent" color. */
+:root {
+  --accent: var(--color-paper);
+}
+[data-accent="water"] {
+  --accent: var(--color-water);
+}
+[data-accent="water-deep"] {
+  --accent: var(--color-water-deep);
+}
+[data-accent="flame"] {
+  --accent: var(--color-flame);
+}
+[data-accent="energy"] {
+  --accent: var(--color-energy);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: 100%;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Color changes and hovers happen at once for visitors who ask for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0s !important;
+    }
+  }
+
+  ::selection {
+    background: var(--color-flame);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+/* Still smoke. It is always there, so the opening looks finished without the animated effect. */
+@utility smoke-still {
+  background-image:
+    radial-gradient(60% 45% at 15% 95%, rgb(79 163 199 / 0.2), transparent 70%),
+    radial-gradient(50% 40% at 60% 100%, rgb(142 123 239 / 0.18), transparent 70%),
+    radial-gradient(45% 35% at 90% 15%, rgb(237 232 220 / 0.08), transparent 70%);
+}
+
+/*
+ * Opening and project-page entrances. They are plain CSS so they start with the first paint.
+ * Each one only describes its starting point, so the finished state is the normal page.
+ */
+@utility enter-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: enter-rise 0.8s var(--ease-strike) both;
+  }
+}
+@utility enter-sun {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: enter-sun 1s var(--ease-strike) 0.35s both;
+  }
+}
+@utility enter-figure {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: enter-figure 1s var(--ease-strike) 0.5s both;
+  }
+}
+@utility enter-strike {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: enter-strike 0.45s cubic-bezier(0.7, 0, 0.1, 1) 0.15s both;
+  }
+}
+@utility enter-smoke {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: enter-smoke 1.6s ease-out both;
+  }
+}
+@utility enter-slash {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: enter-slash 0.9s cubic-bezier(0.7, 0, 0.1, 1) 0.15s both;
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes enter-sun {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+@keyframes enter-figure {
+  from {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+}
+@keyframes enter-strike {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes enter-smoke {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes enter-slash {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

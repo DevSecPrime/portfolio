@@ -1,8 +1,9 @@
 # Portfolio
 
-A personal portfolio website built with Next.js, React, TypeScript and Tailwind CSS.
+The portfolio of Aryan Rana, Backend Software Engineer. Built with Next.js, React, TypeScript, Tailwind CSS and GSAP.
 
-**Status:** basic structure only. The pages hold placeholder text.
+**Status:** all sections are built with real content. Not published yet. Open points are in
+[docs/requirements.md](docs/requirements.md#open-questions).
 
 ## Local setup
 
@@ -21,9 +22,34 @@ Before the first browser test, run `npx playwright install chromium --only-shell
 
 | Change | Place |
 |---|---|
-| Name, description, menu | `src/content/site.ts` |
+| Name, headline, intro, links, menu | `src/content/site.ts` |
+| About text | `src/content/about.ts` |
+| Work experience and education | `src/content/experience.ts` |
 | Projects | `src/content/projects.ts` |
-| Work experience | `src/content/experience.ts` |
+| Skills | `src/content/skills.ts` |
+| Learning topics | `src/content/learning.ts` |
+| Interests | `src/content/interests.ts` |
+| Colors, fonts and sizes | `src/app/globals.css` |
+| Pictures | `public/images/` |
+
+### Add the resume
+
+1. Make a PDF **without** a phone number and date of birth.
+2. Save it as `public/aryan-rana-resume.pdf`.
+3. Set `resumeUrl` in `src/content/site.ts` to `"/aryan-rana-resume.pdf"`. The download link then appears.
+
+## Modules
+
+| Module | Shows | Documentation |
+|---|---|---|
+| Hero | The opening | [README](src/features/hero/docs/README.md) |
+| About | Introduction and short facts | [README](src/features/about/docs/README.md) |
+| Experience | Work and education timeline | [README](src/features/experience/docs/README.md) |
+| Projects | Project showcase and one page per project | [README](src/features/projects/docs/README.md) |
+| Skills | Skills by group, with a highlight per project | [README](src/features/skills/docs/README.md) |
+| Learning | Topics being learned or explored | [README](src/features/learning/docs/README.md) |
+| Interests | The "Beyond code" section | [README](src/features/interests/docs/README.md) |
+| Contact | Email, profiles and resume | [README](src/features/contact/docs/README.md) |
 
 ## Documentation
 
@@ -31,6 +57,7 @@ Before the first browser test, run `npx playwright install chromium --only-shell
 |---|---|
 | [docs/requirements.md](docs/requirements.md) | Requirements and open questions |
 | [docs/architecture.md](docs/architecture.md) | Current architecture |
+| [docs/specs/](docs/specs/) | Approved feature specifications |
 | [docs/adr/](docs/adr/) | Technical decisions (ADRs) |
 | [GLOSSARY.md](GLOSSARY.md) | Project terms |
 | [AGENTS.md](AGENTS.md) | Development workflow and rules, for people and AI agents |

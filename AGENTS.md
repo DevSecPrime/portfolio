@@ -6,9 +6,9 @@ Tool-specific files only point here. See `docs/ai/AI-TOOLS-COMPATIBILITY.md`.
 ## Project
 
 A personal portfolio website: the owner's work and work experience, and how clients and companies can get in touch.
-**Status: basic structure only.** Pages hold placeholder text. There is no design or real content yet.
+**Status: all sections are built with real content.** Not published yet. Open points are in `docs/requirements.md`.
 
-- **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, npm. See `docs/adr/0001-frontend-stack.md`.
+- **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis, npm. See `docs/adr/`.
 - **Architecture:** a static website with no backend or database. See `docs/architecture.md`.
 - **Requirements:** agreed points and open questions are in `docs/requirements.md`.
 - Next.js changes between versions. Read the matching guide in `node_modules/next/dist/docs/` before using its APIs.
@@ -19,16 +19,16 @@ A personal portfolio website: the owner's work and work experience, and how clie
 |---|---|
 | `README.md` | Project overview and local setup |
 | `src/app/` | Pages and layouts. Keep them thin |
-| `src/components/` | Shared parts: `ui/` (generic), `layout/` (header, footer) |
-| `src/features/<name>/` | One folder per site section. Import only from its `index.ts` |
+| `src/components/` | Shared parts: `ui/` (generic), `layout/` (header, menus, footer), `motion/` (animation) |
+| `src/features/<name>/` | One module per site section, with its own `docs/README.md`. Import only from its `index.ts` |
 | `src/content/` | The site's text and data |
-| `src/lib/` | Shared helpers, such as `env.ts` |
+| `src/lib/` | Shared helpers, such as `env.ts` and `motion.ts` (animation rules) |
 | `tests/e2e/` | Browser tests. Unit tests sit next to the code as `*.test.ts(x)` |
 | `GLOSSARY.md` | Project terms. Use these names in code, tests and docs |
 | `docs/requirements.md` | Requirements and open questions |
 | `docs/architecture.md` | Current architecture |
 | `docs/adr/` | Architecture Decision Records, `NNNN-title.md`. Copy `0000-template.md` |
-| `docs/specs/` | Feature specifications. Create it with the first spec |
+| `docs/specs/` | Feature specifications |
 | `docs/ai/AI-TOOLS-COMPATIBILITY.md` | Supported AI tools and how to add one |
 | `.agents/skills/README.md` | Approved skill registry. The skills are installed per user in `~/.agents/skills/` |
 | `development-guidelines/` | Shared engineering handbook. Read-only |
@@ -72,7 +72,7 @@ Small track by risk. For every development task:
 6. Implement in small, logical increments. Use test-driven development where §7.2 of the workflow document calls for it.
 7. Run the relevant tests, lint, type-check and build.
 8. Review the complete diff for standards and for requirement compliance.
-9. Update the affected documentation.
+9. Update the affected documentation, always including the README files (see "Project rules").
 10. Summarize the implementation, with the commands run and their actual results.
 
 If the work turns out bigger than planned, stop and say so.
@@ -83,7 +83,11 @@ If the work turns out bigger than planned, stop and say so.
 - Do not add dependencies or change package versions without approval. Avoid abstractions the task does not need.
 - Never remove existing functionality without approval.
 - Do not modify unrelated modules or files.
+- Site text may contain only facts from the owner. Never publish a phone number or date of birth. Originals in
+  `/assets/` are private and must never be committed.
 - Update documentation in the same change as the functionality or architecture it describes.
+- **READMEs:** every change to a module MUST update `src/features/<name>/docs/README.md`, and a new module MUST include
+  one. Update the root `README.md` too whenever its status, setup, module list or content locations change.
 
 ## Where the standards live
 

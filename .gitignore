@@ -22,3 +22,6 @@ next-env.d.ts
 .vercel
 *.pem
 npm-debug.log*
+
+# Original pictures and the private resume. Only the small copies in public/ are committed
+/assets/

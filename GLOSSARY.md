@@ -4,7 +4,12 @@ Terms used in this project and their exact meaning. Add a term when it enters th
 
 ## Domain terms
 
-None defined yet. Add them as `docs/requirements.md` is agreed.
+| Term | Meaning |
+|---|---|
+| Section | One part of the home page, with its own heading and address, such as `/#about` |
+| Energy line | The colored line that runs through the page: blue for water, orange for flame, purple for energy |
+| Mark | The large, faint Japanese character behind a section. Decoration only |
+| Project scene | The full-width panel that opens for each project on the home page |
 
 ## Process terms
 
