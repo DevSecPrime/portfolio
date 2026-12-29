@@ -33,10 +33,9 @@ Use these sources to understand my identity, professional background, and desire
 
 ### My professional profiles
 
-- GitHub: https://github.com/DevSecPrime
-- LinkedIn: https://www.linkedin.com/in/aryanrana733
+- Publishable contact and profile links are defined only in `src/content/site.ts` (`email`, `githubUrl`, `linkedinUrl`). Use that file for the live site; do not duplicate those values in other docs, prompts, or commits.
 
-Review these profiles if accessible. Use them to understand my actual projects, repositories, technical interests, and professional identity.
+Review the GitHub and LinkedIn URLs from `site.ts` if accessible. Use them to understand my actual projects, repositories, technical interests, and professional identity.
 
 Do not assume that every repository represents professional experience or production work.
 
@@ -385,9 +384,7 @@ Do not fabricate awards, certifications, rankings, or numerical achievements.
 Create a strong final CTA.
 
 Include:
-- Professional email: ranaaryan620@gmail.com
-- GitHub: https://github.com/DevSecPrime
-- LinkedIn: https://www.linkedin.com/in/aryanrana733
+- Professional email, GitHub, and LinkedIn from `src/content/site.ts` (single source of truth for facts shown on the site).
 
 Use a professional contact experience.
 
