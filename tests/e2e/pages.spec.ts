@@ -123,22 +123,13 @@ test("choosing a project highlights its skills with the keyboard", async ({ page
   await expect(page.locator("#skills li", { hasText: "used in SIMO" })).toHaveCount(9);
 });
 
-test("the contact page form and profile links are correct", async ({ page }) => {
+test("the contact page shows the form without profile links", async ({ page }) => {
   await page.goto("/contact");
 
-  await expect(page.getByRole("link", { name: /ranaaryan620@gmail.com/i }).first()).toHaveAttribute(
-    "href",
-    "mailto:ranaaryan620@gmail.com",
-  );
-  await expect(page.getByRole("link", { name: "GitHub" })).toHaveAttribute(
-    "href",
-    "https://github.com/DevSecPrime",
-  );
-  await expect(page.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
-    "href",
-    "https://www.linkedin.com/in/aryanrana733",
-  );
   await expect(page.getByRole("button", { name: "Submit message" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /GitHub/i })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /LinkedIn/i })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /ranaaryan620@gmail.com/i })).toHaveCount(0);
 });
 
 test.describe("on a phone", () => {

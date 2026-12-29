@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { FocusLines } from "./FocusLines";
 import { HeroScene } from "./HeroScene";
 import { NeonRing } from "./NeonRing";
@@ -14,26 +13,14 @@ type HeroProps = {
   /** The words of the headline to draw as a neon outline */
   headlineGlow: string;
   intro: string;
-  githubUrl: string;
-  linkedinUrl: string;
 };
 
-const socialLink =
-  "inline-flex size-12 items-center justify-center text-paper transition-colors hover:text-flame";
-
-export function Hero({
-  name,
-  jobTitle,
-  headline,
-  headlineGlow,
-  intro,
-  githubUrl,
-  linkedinUrl,
-}: HeroProps) {
+export function Hero({ name, jobTitle, headline, headlineGlow, intro }: HeroProps) {
   const [beforeGlow, afterGlow] = headline.split(headlineGlow);
 
   return (
     <section
+      id="hero"
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden bg-ink smoke-still lg:min-h-[calc(100svh-4rem)]"
     >
@@ -67,14 +54,6 @@ export function Hero({
               <ButtonLink href="/contact" variant="outline">
                 Contact me
               </ButtonLink>
-              <span className="flex">
-                <a href={githubUrl} aria-label="GitHub" className={socialLink}>
-                  <GitHubIcon />
-                </a>
-                <a href={linkedinUrl} aria-label="LinkedIn" className={socialLink}>
-                  <LinkedInIcon />
-                </a>
-              </span>
             </div>
           </div>
 

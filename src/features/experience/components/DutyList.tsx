@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MOTION_ALLOWED, useGSAP } from "@/lib/motion";
+import { gsap, MOTION_ALLOWED, SCROLL_TOGGLE, useGSAP } from "@/lib/motion";
 import type { Experience } from "../types";
 
 /** The kinds of work in one job, as large rows. Each row catches fire when it reaches the reading area. */
@@ -15,7 +15,7 @@ export function DutyList({ duties }: { duties: Experience["duties"] }) {
           gsap
             .timeline({
               defaults: { duration: 0.7, ease: "power3.out" },
-              scrollTrigger: { trigger: row, start: "top 78%" },
+              scrollTrigger: { trigger: row, start: "top 78%", toggleActions: SCROLL_TOGGLE },
             })
             .from(row.querySelector("[data-heat]"), { scaleX: 0, opacity: 0 })
             .from(row.querySelector("h4"), { x: -28, color: "#aaa69b" }, 0)

@@ -34,8 +34,6 @@ export default function HomePage() {
         headline={site.headline}
         headlineGlow={site.headlineGlow}
         intro={site.intro}
-        githubUrl={site.githubUrl}
-        linkedinUrl={site.linkedinUrl}
       />
       <About content={about} />
       <div className="h-14 md:h-24" />

@@ -1,7 +1,14 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, MOTION_ALLOWED, MOTION_DESKTOP, MOTION_MOUSE, useGSAP } from "@/lib/motion";
+import {
+  gsap,
+  MOTION_ALLOWED,
+  MOTION_DESKTOP,
+  MOTION_MOUSE,
+  SCROLL_TOGGLE,
+  useGSAP,
+} from "@/lib/motion";
 
 type ProjectSceneProps = {
   children: ReactNode;
@@ -27,8 +34,11 @@ export function ProjectScene({ children, isMirrored }: ProjectSceneProps) {
           clipPath: "polygon(0% 0%, 200% 0%, 100% 100%, -100% 100%)",
           duration: 1.1,
           ease: "power3.inOut",
-          clearProps: "clipPath",
-          scrollTrigger: { trigger: root.current, start: "top 55%" },
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top 55%",
+            toggleActions: SCROLL_TOGGLE,
+          },
         },
       );
     });
@@ -43,8 +53,11 @@ export function ProjectScene({ children, isMirrored }: ProjectSceneProps) {
           stagger: 0.06,
           delay: 0.3,
           ease: "power2.inOut",
-          clearProps: "strokeDasharray,strokeDashoffset",
-          scrollTrigger: { trigger: root.current, start: "top 55%" },
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top 55%",
+            toggleActions: SCROLL_TOGGLE,
+          },
         },
       );
     });

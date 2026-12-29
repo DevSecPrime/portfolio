@@ -27,6 +27,7 @@ export type NavItem = HomeSectionNav | PageNav;
 
 /** Main menu links. Section items point to the home page; Contact opens `/contact`. */
 export const navigation: readonly NavItem[] = [
+  { label: "Home", sectionId: "hero" },
   { label: "About", sectionId: "about" },
   { label: "Experience", sectionId: "experience" },
   { label: "Projects", sectionId: "projects" },

@@ -6,5 +6,8 @@ export function getSectionAtMiddle(sectionIds: readonly string[]): string | null
     return section ? [section] : [];
   });
   const passed = sections.filter((section) => section.getBoundingClientRect().top <= middle);
+  if (passed.length === 0) {
+    return sectionIds[0] ?? null;
+  }
   return passed.at(-1)?.id ?? null;
 }

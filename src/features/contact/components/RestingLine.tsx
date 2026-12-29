@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MOTION_ALLOWED, useGSAP } from "@/lib/motion";
+import { gsap, MOTION_ALLOWED, SCROLL_TOGGLE, useGSAP } from "@/lib/motion";
 
 /** The energy line ends its journey here, as the underline of the email address. */
 export function RestingLine() {
@@ -9,12 +9,20 @@ export function RestingLine() {
 
   useGSAP(() => {
     gsap.matchMedia().add(MOTION_ALLOWED, () => {
-      gsap.from(line.current, {
-        scaleX: 0,
-        duration: 1.2,
-        ease: "power3.out",
-        scrollTrigger: { trigger: line.current, start: "top 85%" },
-      });
+      gsap.fromTo(
+        line.current,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 1.2,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: line.current,
+            start: "top 85%",
+            toggleActions: SCROLL_TOGGLE,
+          },
+        },
+      );
     });
   });
 

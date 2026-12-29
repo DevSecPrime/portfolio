@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MOTION_ALLOWED, useGSAP } from "@/lib/motion";
+import { gsap, MOTION_ALLOWED, SCROLL_TOGGLE, useGSAP } from "@/lib/motion";
 
 /** A point on the timeline. Its flame lights up when the energy line reaches it. */
 export function FlameNode() {
@@ -9,13 +9,20 @@ export function FlameNode() {
 
   useGSAP(() => {
     gsap.matchMedia().add(MOTION_ALLOWED, () => {
-      gsap.from(flame.current, {
-        scale: 0,
-        transformOrigin: "50% 100%",
-        duration: 0.6,
-        ease: "back.out(2.5)",
-        scrollTrigger: { trigger: flame.current?.parentElement, start: "top 65%" },
-      });
+      gsap.fromTo(
+        flame.current,
+        { scale: 0, transformOrigin: "50% 100%" },
+        {
+          scale: 1,
+          duration: 0.6,
+          ease: "back.out(2.5)",
+          scrollTrigger: {
+            trigger: flame.current?.parentElement,
+            start: "top 65%",
+            toggleActions: SCROLL_TOGGLE,
+          },
+        },
+      );
     });
   });
 

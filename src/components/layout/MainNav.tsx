@@ -33,8 +33,8 @@ export function MainNav() {
   const current = useCurrentSection(pathname);
 
   return (
-    <nav aria-label="Main" className="hidden md:block">
-      <ul className="flex gap-1 lg:gap-3">
+    <nav aria-label="Main" className="hidden min-w-0 md:block">
+      <ul className="flex flex-wrap justify-end gap-0.5 lg:gap-2">
         {navigation.map((item) => {
           const key = "href" in item ? item.href : item.sectionId;
           const isCurrent = "href" in item ? pathname === item.href : current === item.sectionId;
@@ -44,7 +44,7 @@ export function MainNav() {
               <Link
                 href={navHref(item)}
                 aria-current={isCurrent ? "location" : undefined}
-                className="relative inline-flex min-h-11 items-center px-3 text-muted transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-[3px] after:origin-left after:scale-x-0 after:bg-flame after:transition-transform after:duration-300 hover:text-paper aria-[current]:text-paper aria-[current]:after:scale-x-100"
+                className="relative inline-flex min-h-11 items-center px-2 text-sm text-muted transition-colors after:absolute after:inset-x-2 after:bottom-1 after:h-[3px] after:origin-left after:scale-x-0 after:bg-flame after:transition-transform after:duration-300 hover:text-paper aria-[current]:text-paper aria-[current]:after:scale-x-100 lg:px-3 lg:text-base"
               >
                 {item.label}
               </Link>

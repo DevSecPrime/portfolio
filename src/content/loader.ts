@@ -6,6 +6,7 @@ export type SectionId = HomeSectionNav["sectionId"];
 export const loaderGlyphs = {
   initial: "始",
   home: "始",
+  hero: "始",
   project: "力",
   about: "水",
   experience: "炎",

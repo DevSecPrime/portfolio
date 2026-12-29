@@ -24,7 +24,7 @@ export function MobileMenu() {
       <dialog
         ref={dialog}
         aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ink p-5 text-paper"
+        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-ink p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-paper"
       >
         <div className="flex justify-end">
           <button type="button" className={buttonStyle} onClick={close}>

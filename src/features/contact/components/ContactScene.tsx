@@ -40,13 +40,13 @@ export function ContactScene({ children }: ContactSceneProps) {
   return (
     <div
       ref={root}
-      className="relative min-h-[calc(100svh-4rem)] overflow-x-clip smoke-still py-10 md:py-16 lg:py-20"
+      className="relative min-h-[calc(100dvh-4rem)] overflow-x-clip smoke-still py-8 md:py-16 lg:py-20"
       data-accent="energy"
     >
       <AmbientLayers />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-[12%] right-[-0.08em] z-0 font-marks text-[clamp(8rem,22vw,17rem)] leading-none text-accent opacity-[0.06] select-none"
+        className="pointer-events-none absolute top-[10%] right-[-0.12em] z-0 hidden font-marks text-[clamp(6rem,18vw,17rem)] leading-none text-accent opacity-[0.05] select-none sm:block"
       >
         結
       </span>
@@ -60,11 +60,11 @@ function AmbientLayers() {
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div
         data-contact-orb
-        className="absolute top-[-12%] left-[5%] size-[min(32rem,70vw)] rounded-full bg-water/25 blur-[120px]"
+        className="absolute top-[-12%] left-[5%] size-[min(20rem,85vw)] rounded-full bg-water/20 blur-[72px] sm:size-[min(32rem,70vw)] sm:bg-water/25 sm:blur-[120px]"
       />
       <div
         data-contact-orb
-        className="absolute right-[-8%] bottom-[5%] size-[min(28rem,60vw)] rounded-full bg-energy/30 blur-[110px]"
+        className="absolute right-[-12%] bottom-[5%] size-[min(18rem,75vw)] rounded-full bg-energy/25 blur-[68px] sm:right-[-8%] sm:size-[min(28rem,60vw)] sm:bg-energy/30 sm:blur-[110px]"
       />
       <div
         data-contact-orb

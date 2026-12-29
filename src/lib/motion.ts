@@ -15,4 +15,7 @@ export const MOTION_ALLOWED = "(prefers-reduced-motion: no-preference)";
 export const MOTION_DESKTOP = `${MOTION_ALLOWED} and (min-width: 1024px)`;
 export const MOTION_MOUSE = `${MOTION_ALLOWED} and (hover: hover) and (pointer: fine)`;
 
+/** ScrollTrigger: play on enter, reverse when leaving upward, play again when re-entering. */
+export const SCROLL_TOGGLE = "play reverse play reverse" as const;
+
 export { gsap, ScrollTrigger, useGSAP };

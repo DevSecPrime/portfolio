@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import type { ServiceOffering } from "../types";
 import { ServiceIcon } from "./ServiceIcons";
-import { gsap, MOTION_ALLOWED, MOTION_MOUSE, useGSAP } from "@/lib/motion";
+import { gsap, MOTION_ALLOWED, MOTION_MOUSE, SCROLL_TOGGLE, useGSAP } from "@/lib/motion";
 
 const layoutClass: Record<ServiceOffering["layout"], string> = {
   wide: "lg:col-span-2",
@@ -26,16 +26,17 @@ export function ServiceGrid({ items }: ServiceGridProps) {
       const mm = gsap.matchMedia();
 
       mm.add(MOTION_ALLOWED, () => {
-        gsap.from(cards, {
-          y: 28,
-          opacity: 0,
+        gsap.set(cards, { y: 28, opacity: 0 });
+        gsap.to(cards, {
+          y: 0,
+          opacity: 1,
           duration: 0.65,
           ease: "power3.out",
           stagger: 0.1,
-          clearProps: "opacity,transform",
           scrollTrigger: {
             trigger: root.current,
             start: "top 78%",
+            toggleActions: SCROLL_TOGGLE,
           },
         });
       });
@@ -67,13 +68,13 @@ export function ServiceGrid({ items }: ServiceGridProps) {
   return (
     <div
       ref={root}
-      className="mt-12 grid gap-4 md:mt-14 md:grid-cols-2 md:gap-5 lg:grid-flow-dense lg:grid-cols-3 lg:gap-6"
+      className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 md:mt-14 md:grid-cols-2 md:gap-5 lg:grid-flow-dense lg:grid-cols-3 lg:gap-6"
     >
       {items.map((item, index) => (
         <article
           key={item.id}
           data-service
-          className={`group/service relative flex min-h-full flex-col border-2 border-ink-line bg-linear-to-br from-ink-raised/90 to-ink p-6 transition-[border-color,box-shadow] duration-300 hover:border-accent hover:neon-box sm:p-7 md:col-span-1 ${layoutClass[item.layout]} ${item.layout === "wide" ? "md:col-span-2" : ""} ${item.layout === "tall" ? "lg:min-h-[20rem]" : ""}`}
+          className={`group/service relative flex min-h-full min-w-0 flex-col border-2 border-ink-line bg-linear-to-br from-ink-raised/90 to-ink p-5 transition-[border-color,box-shadow] duration-300 hover:border-accent hover:neon-box sm:p-7 md:col-span-1 ${layoutClass[item.layout]} ${item.layout === "wide" ? "md:col-span-2" : ""} ${item.layout === "tall" ? "lg:min-h-[20rem]" : ""}`}
         >
           <div className="flex items-start justify-between gap-4">
             <p className="font-mono text-sm font-bold tracking-widest text-accent tabular-nums">
@@ -89,7 +90,7 @@ export function ServiceGrid({ items }: ServiceGridProps) {
             {item.capabilities.map((cap) => (
               <li
                 key={cap}
-                className="border border-paper/25 px-2.5 py-1 text-xs font-bold tracking-wide text-paper/90 uppercase transition-colors group-hover/service:border-accent/60"
+                className="max-w-full border border-paper/25 px-2.5 py-1 text-xs leading-snug font-bold tracking-wide text-paper/90 uppercase transition-colors group-hover/service:border-accent/60"
               >
                 {cap}
               </li>

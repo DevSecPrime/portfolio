@@ -6,10 +6,6 @@ import { submitContactForm } from "../services/contactFormSubmit";
 import type { ContactFormErrors, ContactFormField, ContactFormValues } from "../types";
 import { isContactFormValid, validateContactForm } from "../services/contactFormValidation";
 
-type ContactFormProps = {
-  ownerEmail: string;
-};
-
 const emptyValues = (): ContactFormValues => ({
   fullName: "",
   email: "",
@@ -17,27 +13,34 @@ const emptyValues = (): ContactFormValues => ({
   message: "",
 });
 
-const fields: {
+const fieldConfig: {
   name: ContactFormField;
   label: string;
   placeholder: string;
   multiline?: boolean;
+  span: "half" | "full";
 }[] = [
-  { name: "fullName", label: "Full name", placeholder: "Your name" },
-  { name: "email", label: "Email address", placeholder: "you@company.com" },
-  { name: "subject", label: "Subject", placeholder: "What would you like to discuss?" },
+  { name: "fullName", label: "Full name", placeholder: "Your name", span: "half" },
+  { name: "email", label: "Email address", placeholder: "you@company.com", span: "half" },
+  {
+    name: "subject",
+    label: "Subject",
+    placeholder: "What would you like to discuss?",
+    span: "full",
+  },
   {
     name: "message",
     label: "Message",
     placeholder: "Describe your project, role, or question…",
     multiline: true,
+    span: "full",
   },
 ];
 
 const inputClass =
-  "w-full border border-paper/15 bg-ink/70 px-4 py-3.5 text-paper outline-none backdrop-blur-sm transition duration-200 placeholder:text-muted/80 focus:border-energy focus:bg-ink-raised/90 focus:neon-box disabled:cursor-not-allowed disabled:opacity-60";
+  "block w-full min-w-0 border border-paper/15 bg-ink/70 px-4 py-3.5 text-base text-paper outline-none backdrop-blur-sm transition duration-200 placeholder:text-muted/80 focus:border-energy focus:bg-ink-raised/90 focus:neon-box disabled:cursor-not-allowed disabled:opacity-60";
 
-export function ContactForm({ ownerEmail }: ContactFormProps) {
+export function ContactForm() {
   const formId = useId();
   const submitLock = useRef(false);
   const [values, setValues] = useState<ContactFormValues>(emptyValues);
@@ -61,7 +64,7 @@ export function ContactForm({ ownerEmail }: ContactFormProps) {
   const onBlur = (field: ContactFormField) => {
     setTouched((current) => ({ ...current, [field]: true }));
     const next = validateContactForm(values);
-    setErrors(next);
+    setErrors((current) => ({ ...current, [field]: next[field] }));
   };
 
   const onSubmit = (event: FormEvent) => {
@@ -114,14 +117,7 @@ export function ContactForm({ ownerEmail }: ContactFormProps) {
         <p className="font-display text-2xl text-energy neon-text">Ready to send</p>
         <p className="mt-4 max-w-prose text-muted">
           Your message passed validation. Delivery is not connected to a server yet, so nothing was
-          sent. When the API is live, this form will submit automatically. Until then, email{" "}
-          <a
-            href={`mailto:${ownerEmail}`}
-            className="font-bold text-paper underline hover:text-energy"
-          >
-            {ownerEmail}
-          </a>{" "}
-          directly.
+          sent. When the API is live, this form will submit automatically.
         </p>
         <button
           type="button"
@@ -139,104 +135,94 @@ export function ContactForm({ ownerEmail }: ContactFormProps) {
       id={formId}
       noValidate
       onSubmit={onSubmit}
-      className="space-y-5"
+      className="w-full"
       aria-describedby={submitError ? `${formId}-error` : undefined}
     >
       <p className="text-sm text-muted">
         Fields marked <span className="text-flame">*</span> are required.
       </p>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        {fields.slice(0, 2).map(({ name, label, placeholder }) => {
+      <div className="mt-5 grid w-full grid-cols-1 gap-x-0 gap-y-5 sm:gap-x-6 md:grid-cols-2">
+        {fieldConfig.map(({ name, label, placeholder, multiline, span }) => {
           const errorId = `${formId}-${name}-error`;
           const error = showError(name);
           const maxLength =
-            name === "fullName" ? CONTACT_LIMITS.fullName.max : CONTACT_LIMITS.email.max;
+            name === "fullName"
+              ? CONTACT_LIMITS.fullName.max
+              : name === "email"
+                ? CONTACT_LIMITS.email.max
+                : name === "subject"
+                  ? CONTACT_LIMITS.subject.max
+                  : CONTACT_LIMITS.message.max;
 
           return (
-            <BundleField
+            <div
               key={name}
-              formId={formId}
-              name={name}
-              label={label}
-              placeholder={placeholder}
-              errorId={errorId}
-              error={error}
-              maxLength={maxLength}
-              value={values[name]}
-              submitting={submitting}
-              onChange={(value) => updateField(name, value)}
-              onBlur={() => onBlur(name)}
-            />
+              className={`grid min-w-0 gap-2 ${span === "full" ? "md:col-span-2" : ""}`}
+            >
+              <label htmlFor={`${formId}-${name}`} className="text-sm font-bold tracking-wide">
+                {label} <span className="text-flame">*</span>
+              </label>
+              {multiline ? (
+                <textarea
+                  id={`${formId}-${name}`}
+                  name={name}
+                  required
+                  rows={6}
+                  maxLength={maxLength}
+                  value={values[name]}
+                  placeholder={placeholder}
+                  disabled={submitting}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? errorId : undefined}
+                  className={`${inputClass} min-h-36 resize-y`}
+                  onChange={(event) => updateField(name, event.target.value)}
+                  onBlur={() => onBlur(name)}
+                />
+              ) : (
+                <input
+                  id={`${formId}-${name}`}
+                  name={name}
+                  type={name === "email" ? "email" : "text"}
+                  autoComplete={
+                    name === "email" ? "email" : name === "fullName" ? "name" : undefined
+                  }
+                  required
+                  maxLength={maxLength}
+                  value={values[name]}
+                  placeholder={placeholder}
+                  disabled={submitting}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? errorId : undefined}
+                  className={inputClass}
+                  onChange={(event) => updateField(name, event.target.value)}
+                  onBlur={() => onBlur(name)}
+                />
+              )}
+              <p
+                id={errorId}
+                className={`min-h-5 text-sm text-flame ${error ? "" : "invisible"}`}
+                role={error ? "alert" : undefined}
+                aria-hidden={error ? undefined : true}
+              >
+                {error ?? " "}
+              </p>
+            </div>
           );
         })}
       </div>
 
-      {fields.slice(2).map(({ name, label, placeholder, multiline }) => {
-        const errorId = `${formId}-${name}-error`;
-        const error = showError(name);
-        const maxLength =
-          name === "subject" ? CONTACT_LIMITS.subject.max : CONTACT_LIMITS.message.max;
-
-        return (
-          <div key={name} className="grid gap-2">
-            <label htmlFor={`${formId}-${name}`} className="text-sm font-bold tracking-wide">
-              {label} <span className="text-flame">*</span>
-            </label>
-            {multiline ? (
-              <textarea
-                id={`${formId}-${name}`}
-                name={name}
-                required
-                rows={6}
-                maxLength={maxLength}
-                value={values[name]}
-                placeholder={placeholder}
-                disabled={submitting}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? errorId : undefined}
-                className={`${inputClass} min-h-36 resize-y`}
-                onChange={(event) => updateField(name, event.target.value)}
-                onBlur={() => onBlur(name)}
-              />
-            ) : (
-              <input
-                id={`${formId}-${name}`}
-                name={name}
-                type={name === "email" ? "email" : "text"}
-                autoComplete={name === "email" ? "email" : name === "fullName" ? "name" : undefined}
-                required
-                maxLength={maxLength}
-                value={values[name]}
-                placeholder={placeholder}
-                disabled={submitting}
-                aria-invalid={error ? true : undefined}
-                aria-describedby={error ? errorId : undefined}
-                className={inputClass}
-                onChange={(event) => updateField(name, event.target.value)}
-                onBlur={() => onBlur(name)}
-              />
-            )}
-            {error ? (
-              <p id={errorId} className="text-sm text-flame" role="alert">
-                {error}
-              </p>
-            ) : null}
-          </div>
-        );
-      })}
-
       {submitError ? (
-        <p id={`${formId}-error`} className="text-sm text-flame" role="alert">
+        <p id={`${formId}-error`} className="mt-2 text-sm text-flame" role="alert">
           {submitError}
         </p>
       ) : null}
 
-      <div className="border-t border-paper/10 pt-6">
+      <div className="mt-6 border-t border-paper/10 pt-6">
         <button
           type="submit"
           disabled={submitting}
-          className="group inline-flex min-h-12 w-full items-center justify-center gap-2 border-2 border-paper bg-paper px-8 py-3.5 font-bold text-ink transition duration-200 hover:border-energy hover:bg-energy hover:text-paper hover:neon-box disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-[16rem]"
+          className="group inline-flex min-h-12 w-full items-center justify-center gap-2 border-2 border-paper bg-paper px-8 py-3.5 font-bold text-ink transition duration-200 hover:border-energy hover:bg-energy hover:text-paper hover:neon-box disabled:cursor-not-allowed disabled:opacity-60 md:w-auto md:min-w-[16rem]"
         >
           {submitting ? "Checking…" : "Submit message"}
           <span
@@ -248,62 +234,5 @@ export function ContactForm({ ownerEmail }: ContactFormProps) {
         </button>
       </div>
     </form>
-  );
-}
-
-type BundleFieldProps = {
-  formId: string;
-  name: ContactFormField;
-  label: string;
-  placeholder: string;
-  errorId: string;
-  error: string | undefined;
-  maxLength: number;
-  value: string;
-  submitting: boolean;
-  onChange: (value: string) => void;
-  onBlur: () => void;
-};
-
-function BundleField({
-  formId,
-  name,
-  label,
-  placeholder,
-  errorId,
-  error,
-  maxLength,
-  value,
-  submitting,
-  onChange,
-  onBlur,
-}: BundleFieldProps) {
-  return (
-    <div className="grid gap-2">
-      <label htmlFor={`${formId}-${name}`} className="text-sm font-bold tracking-wide">
-        {label} <span className="text-flame">*</span>
-      </label>
-      <input
-        id={`${formId}-${name}`}
-        name={name}
-        type={name === "email" ? "email" : "text"}
-        autoComplete={name === "email" ? "email" : "name"}
-        required
-        maxLength={maxLength}
-        value={value}
-        placeholder={placeholder}
-        disabled={submitting}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-        className={inputClass}
-        onChange={(event) => onChange(event.target.value)}
-        onBlur={onBlur}
-      />
-      {error ? (
-        <p id={errorId} className="text-sm text-flame" role="alert">
-          {error}
-        </p>
-      ) : null}
-    </div>
   );
 }

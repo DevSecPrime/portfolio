@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, MOTION_ALLOWED, useGSAP } from "@/lib/motion";
+import { gsap, MOTION_ALLOWED, SCROLL_TOGGLE, useGSAP } from "@/lib/motion";
 
 type RevealProps = {
   children: ReactNode;
@@ -10,7 +10,7 @@ type RevealProps = {
   stagger?: boolean;
 };
 
-/** Brings its content in once, the first time it is scrolled into view. Without JavaScript nothing is hidden. */
+/** Brings its content in when scrolled into view; reverses when scrolling back past the trigger. */
 export function Reveal({ children, className, stagger = false }: RevealProps) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -21,13 +21,15 @@ export function Reveal({ children, className, stagger = false }: RevealProps) {
         // Content that is already on screen, for example after a menu jump, must not flash.
         if (!element || element.getBoundingClientRect().top < window.innerHeight) return;
 
-        gsap.from(stagger ? element.children : element, {
-          autoAlpha: 0,
-          y: 32,
+        const targets = stagger ? element.children : element;
+        gsap.set(targets, { autoAlpha: 0, y: 32 });
+        gsap.to(targets, {
+          autoAlpha: 1,
+          y: 0,
           duration: 0.7,
           ease: "power3.out",
           stagger: 0.08,
-          scrollTrigger: { trigger: element, start: "top 88%" },
+          scrollTrigger: { trigger: element, start: "top 88%", toggleActions: SCROLL_TOGGLE },
         });
       });
     },

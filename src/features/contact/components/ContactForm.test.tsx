@@ -5,7 +5,7 @@ import { ContactForm } from "./ContactForm";
 afterEach(cleanup);
 
 it("blocks submit when required fields are empty", () => {
-  render(<ContactForm ownerEmail="owner@example.com" />);
+  render(<ContactForm />);
 
   fireEvent.click(screen.getByRole("button", { name: "Submit message" }));
 
@@ -13,7 +13,7 @@ it("blocks submit when required fields are empty", () => {
 });
 
 it("shows success without claiming delivery", async () => {
-  render(<ContactForm ownerEmail="owner@example.com" />);
+  render(<ContactForm />);
 
   fireEvent.change(screen.getByLabelText(/Full name/), { target: { value: "Aryan Rana" } });
   fireEvent.change(screen.getByLabelText(/Email address/), {

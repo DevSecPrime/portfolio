@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
-import { gsap, MOTION_ALLOWED, useGSAP } from "@/lib/motion";
+import { gsap, MOTION_ALLOWED, SCROLL_TOGGLE, useGSAP } from "@/lib/motion";
 import type { LearningGroup } from "../types";
 
 /** What comes next, as a climb: every group is one step higher, with the sun above the last one. */
@@ -14,9 +14,13 @@ export function Steps({ groups }: { groups: LearningGroup[] }) {
         gsap
           .timeline({
             defaults: { duration: 0.8, ease: "power3.out", stagger: 0.12 },
-            scrollTrigger: { trigger: root.current, start: "top 75%" },
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top 75%",
+              toggleActions: SCROLL_TOGGLE,
+            },
           })
-          .from("[data-step]", { clipPath: "inset(100% 0 0 0)", clearProps: "clipPath" }, 0)
+          .from("[data-step]", { clipPath: "inset(100% 0 0 0)" }, 0)
           .from("[data-sun]", { yPercent: 60, duration: 1.2 }, 0);
       });
     },
