@@ -113,14 +113,26 @@ test("a project opens from the home page and links to the other one", async ({ p
   await expect(page.getByRole("heading", { level: 2, name: "Projects" })).toBeInViewport();
 });
 
-test("choosing a project highlights its skills with the keyboard", async ({ page }) => {
-  await page.goto("/");
+test("choosing a project highlights its skills in the roadmap with the keyboard", async ({
+  page,
+}) => {
+  await page.goto("/#skills");
   const button = page.getByRole("button", { name: "Used in SIMO" });
   await button.focus();
   await page.keyboard.press("Enter");
 
   await expect(button).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#skills li", { hasText: "used in SIMO" })).toHaveCount(9);
+  await expect(
+    page
+      .locator("#skills")
+      .getByRole("button", { name: /NestJS/i })
+      .first(),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: /NestJS/i })
+    .first()
+    .click();
+  await expect(page.getByText(/used in SIMO/i)).toBeVisible();
 });
 
 test("the contact page shows the form without profile links", async ({ page }) => {

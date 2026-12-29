@@ -5,7 +5,6 @@ import { education, experience } from "@/content/experience";
 // import { interests } from "@/content/interests";
 import { learningGroups } from "@/content/learning";
 import { site } from "@/content/site";
-import { skillGroups } from "@/content/skills";
 import { About } from "@/features/about";
 import { ContactTeaser } from "@/features/contact";
 import { ExperienceTimeline } from "@/features/experience";
@@ -40,7 +39,7 @@ export default function HomePage() {
       <ExperienceTimeline experience={experience} education={education} />
       <TechRibbons items={projects.map(({ technologies }) => technologies)} />
       <ProjectShowcase projects={projects} />
-      <Skills groups={skillGroups} filters={projects} />
+      <Skills filters={projects.map(({ slug, title, skills }) => ({ slug, title, skills }))} />
       <Services />
       <Learning groups={learningGroups} />
       {/* Beyond code — hidden for now; restore Interests import above when showing again */}

@@ -1,20 +1,22 @@
 # Skills module
 
-All skills by group. Choosing a project lights its skills like neon signs. There are no scores or percentages.
+Home section `/#skills`: an interactive **backend engineering roadmap** with eight expandable levels, branch groupings, and project usage badges sourced from `projects[].skills`.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.ts` | What other code may import from this module |
-| `types.ts` | The fields of a group and of a filter |
-| `components/Skills.tsx` | The section |
-| `components/SkillsMap.tsx` | The groups and the highlight buttons |
+| `index.ts` | Public exports |
+| `types.ts` | Roadmap and filter types |
+| `projectUsage.ts` | Builds skill → project slug map from filters |
+| `components/Skills.tsx` | Section shell |
+| `components/SkillsRoadmap.tsx` | Roadmap UI, filters, GSAP entrance |
+| `components/SkillsMap.tsx` | Legacy flat list (unused on home) |
 
 ## Content
 
-Edit `src/content/skills.ts`. The highlights come from `skills` in `src/content/projects.ts`. A test checks that the names match.
+Hierarchy: `src/content/skillsRoadmap.ts`. Flat `skillGroups` in `src/content/skills.ts` is derived for tests.
 
 ## Tests
 
-Run `npm test -- src/features/skills`.
+`npm test -- src/features/skills`

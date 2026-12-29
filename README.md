@@ -26,7 +26,7 @@ Before the first browser test, run `npx playwright install chromium --only-shell
 | About text | `src/content/about.ts` |
 | Work experience and education | `src/content/experience.ts` |
 | Projects | `src/content/projects.ts` |
-| Skills | `src/content/skills.ts` |
+| Skills roadmap | `src/content/skillsRoadmap.ts` |
 | Services copy | `src/content/services.ts` |
 | Learning topics | `src/content/learning.ts` |
 | Interests | `src/content/interests.ts` |
@@ -49,7 +49,7 @@ Before the first browser test, run `npx playwright install chromium --only-shell
 | About | Introduction and short facts | [README](src/features/about/docs/README.md) |
 | Experience | Work and education timeline | [README](src/features/experience/docs/README.md) |
 | Projects | Project showcase and one page per project | [README](src/features/projects/docs/README.md) |
-| Skills | Skills by group, lit up per project | [README](src/features/skills/docs/README.md) |
+| Skills | Backend roadmap tree with project badges | [README](src/features/skills/docs/README.md) |
 | Services | Client offerings (six services, bento grid) | [README](src/features/services/docs/README.md) |
 | Learning | Topics being learned or explored | [README](src/features/learning/docs/README.md) |
 | Interests | The "Beyond code" section | [README](src/features/interests/docs/README.md) |

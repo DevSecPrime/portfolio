@@ -8,7 +8,7 @@ it("marks the skills used in the chosen project and keeps the others visible", (
   render(
     <SkillsMap
       groups={[{ title: "Languages", skills: ["TypeScript", "JavaScript"] }]}
-      filters={[{ title: "Demo", skills: ["TypeScript"] }]}
+      filters={[{ slug: "demo", title: "Demo", skills: ["TypeScript"] }]}
     />,
   );
 
