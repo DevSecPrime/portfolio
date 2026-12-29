@@ -1,6 +1,6 @@
 # Skills module
 
-All skills by group. Visitors can highlight the ones used in a project. There are no scores or percentages.
+All skills by group. Choosing a project lights its skills like neon signs. There are no scores or percentages.
 
 ## Files
 

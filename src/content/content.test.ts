@@ -5,6 +5,7 @@ import { interests } from "./interests";
 import { learningGroups } from "./learning";
 import { projects } from "./projects";
 import { navigation, site } from "./site";
+import { serviceOfferings } from "./services";
 import { skillGroups } from "./skills";
 
 it("gives every project its own address", () => {
@@ -40,6 +41,7 @@ it("contains no phone number or full date, such as a date of birth", () => {
     skillGroups,
     learningGroups,
     interests,
+    serviceOfferings,
   ]);
 
   expect(text).not.toMatch(/\+\d{2}|\d{10}/);

@@ -1,18 +1,30 @@
 # Contact module
 
-The closing section: email, GitHub, LinkedIn and, when there is a public copy, the resume.
+Visitors open **`/contact`** for the full form. The home page ends with a short teaser that links there.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `index.ts` | What other code may import from this module |
-| `components/Contact.tsx` | Links and picture |
-| `components/RestingLine.tsx` | The energy line, ending under the email address |
+| `types.ts` | Form value and error types |
+| `services/contactFormValidation.ts` | Client validation and limits |
+| `services/contactFormSubmit.ts` | Submit entry point (API hook in phase 2) |
+| `components/ContactPage.tsx` | Contact route layout: header, form, aside |
+| `components/ContactScene.tsx` | Ambient grid/orbs and intro motion on `/contact` |
+| `components/ContactForm.tsx` | Form UI, validation display, success state |
+| `components/ContactAside.tsx` | Framed portrait; email and profile links in a full-width stack below |
+| `components/ContactTeaser.tsx` | Home page closing section |
+| `components/RestingLine.tsx` | Energy line decoration (legacy; unused on `/contact`) |
 
-## Content
+## Content and navigation
 
-Edit `src/content/site.ts`. The resume link stays hidden while `resumeUrl` is `null`. The picture is `public/images/aryan-navy-jacket.webp`.
+- Email and profile URLs: `src/content/site.ts`
+- Menu **Contact** uses `href: "/contact"` in `navigation`
+
+## Phase 2 (backend)
+
+Replace the body of `submitContactForm` with a `fetch` call to your API. Keep returning `ContactSubmitResult` so the form UI stays the same. Add server-side validation and spam protection there.
 
 ## Tests
 

@@ -1,8 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { countDoodlePixels, scrollThrough } from "./helpers";
 
 const pages = [
   { path: "/", heading: "I build the part of the app you never see." },
+  { path: "/contact", heading: "Have a system to build? Let's talk." },
   { path: "/projects/drive2deliver", heading: "Drive2Deliver" },
   { path: "/projects/simo", heading: "SIMO" },
 ];
@@ -12,20 +14,11 @@ const sections = [
   "Experience",
   "Projects",
   "Skills",
+  "Services",
   "Still learning",
-  "Beyond code",
-  "Have a system to build? Let’s talk.",
+  // "Beyond code", // section commented out on home page
+  "Have a system to build?",
 ];
-
-/** Scrolls through the whole page, so everything that appears on scroll has been triggered. */
-async function scrollThrough(page: Page) {
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight / 2) {
-      window.scrollTo({ top: y, behavior: "instant" });
-      await new Promise((resolve) => setTimeout(resolve, 60));
-    }
-  });
-}
 
 for (const { path, heading } of pages) {
   test(`${path} loads without errors and has no accessibility problems`, async ({ page }) => {
@@ -130,22 +123,22 @@ test("choosing a project highlights its skills with the keyboard", async ({ page
   await expect(page.locator("#skills li", { hasText: "used in SIMO" })).toHaveCount(9);
 });
 
-test("the contact links point to the right places", async ({ page }) => {
-  await page.goto("/");
-  const contact = page.locator("#contact");
+test("the contact page form and profile links are correct", async ({ page }) => {
+  await page.goto("/contact");
 
-  await expect(contact.getByRole("link", { name: "ranaaryan620@gmail.com" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /ranaaryan620@gmail.com/i }).first()).toHaveAttribute(
     "href",
     "mailto:ranaaryan620@gmail.com",
   );
-  await expect(contact.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
     "https://github.com/DevSecPrime",
   );
-  await expect(contact.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
     "href",
     "https://www.linkedin.com/in/aryanrana733",
   );
+  await expect(page.getByRole("button", { name: "Submit message" })).toBeVisible();
 });
 
 test.describe("on a phone", () => {
@@ -167,7 +160,7 @@ test.describe("on a phone", () => {
     await open.click();
     await menu.getByRole("link", { name: "Contact" }).click();
     await expect(menu).toBeHidden();
-    await expect(page.locator("#contact-title")).toBeInViewport();
+    await expect(page).toHaveURL("/contact");
   });
 });
 
@@ -184,7 +177,10 @@ test.describe("with reduced motion", () => {
     await expect(page.locator("main [style*='transform'], main [style*='clip-path']")).toHaveCount(
       0,
     );
-    await expect(page.locator("canvas")).toHaveCSS("opacity", "0");
+    await expect(page.locator("#main canvas")).toHaveCSS("opacity", "0");
+    await page.mouse.move(200, 200);
+    await page.mouse.move(600, 400, { steps: 10 });
+    expect(await countDoodlePixels(page)).toBe(0);
     await expect(page.locator("html.lenis")).toHaveCount(0);
   });
 });

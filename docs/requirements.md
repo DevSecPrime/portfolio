@@ -10,7 +10,8 @@
 - **Main goal:** make it easy for visitors to get in touch.
 - **Structure:** one long page, plus one page per project.
 - **Style:** dark, inspired by Japanese prints and anime, with one line of energy running through the page. No sound.
-- **Pictures:** anime-style pictures of the owner only. No copyrighted characters, logos or artwork.
+- **Effects:** neon accents, a loader with real progress and a neon mouse trail. No effect may block reading or clicking.
+- **Pictures:** anime-style pictures of the owner only, in the opening and Contact, not in About. No copyrighted characters, logos or artwork.
 - **Content:** only facts from the resume or confirmed by the owner. Never a phone number or date of birth.
 - **Quality:** WCAG 2.2 AA, reduced motion, phones to large screens, main content within 2.5 seconds.
 - **Stack:** see [ADR 0001](adr/0001-frontend-stack.md) and [ADR 0002](adr/0002-design-and-animation.md).

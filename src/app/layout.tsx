@@ -2,9 +2,12 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { NeonDoodle } from "@/components/motion/NeonDoodle";
+import { SiteLoader } from "@/components/motion/loader/SiteLoader";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/env";
+import { LOADING_SCRIPT } from "@/lib/pageLoading";
 import "./globals.css";
 
 const dela = localFont({
@@ -45,7 +48,15 @@ export const viewport: Viewport = { themeColor: "#0b0c10" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${dela.variable} ${zen.variable} ${delaMarks.variable}`}>
+    <html
+      lang="en"
+      className={`${dela.variable} ${zen.variable} ${delaMarks.variable}`}
+      // LOADING_SCRIPT adds an attribute here before React starts.
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LOADING_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -59,6 +70,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <SmoothScroll />
+        <NeonDoodle />
+        <SiteLoader />
       </body>
     </html>
   );

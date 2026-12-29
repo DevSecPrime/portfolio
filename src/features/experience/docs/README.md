@@ -1,6 +1,7 @@
 # Experience module
 
 A timeline of the owner's work and education. The energy line grows along it and lights a flame at each entry.
+On large screens the job title stays in view while its duties scroll past.
 
 ## Files
 
@@ -9,6 +10,7 @@ A timeline of the owner's work and education. The energy line grows along it and
 | `index.ts` | What other code may import from this module |
 | `types.ts` | The fields of a job and of an education entry |
 | `components/ExperienceTimeline.tsx` | The section and its entries |
+| `components/DutyList.tsx` | The kinds of work in one job. Each row catches fire when it is reached |
 | `components/FlameNode.tsx` | The flame at each entry. Decoration only |
 
 ## Content

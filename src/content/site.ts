@@ -1,8 +1,12 @@
 export const site = {
   name: "Aryan Rana",
+  /** Shown in the header wordmark. */
+  brandName: "アーリアン・ラナ",
   fullName: "Aryan Rajeshkumar Rana",
   jobTitle: "Backend Software Engineer",
   headline: "I build the part of the app you never see.",
+  /** The words of the headline that are drawn as a neon outline. They must appear in the headline. */
+  headlineGlow: "never see",
   intro:
     "I’m Aryan Rana, a backend software engineer in Surat, India. I build APIs, databases and real-time systems with Node.js, NestJS and TypeScript.",
   description:
@@ -17,11 +21,24 @@ export const site = {
   resumeUrl: null as string | null,
 };
 
-/** Menu links. Each one points to a section of the home page. */
-export const navigation = [
+export type HomeSectionNav = { label: string; sectionId: string };
+export type PageNav = { label: string; href: string };
+export type NavItem = HomeSectionNav | PageNav;
+
+/** Main menu links. Section items point to the home page; Contact opens `/contact`. */
+export const navigation: readonly NavItem[] = [
   { label: "About", sectionId: "about" },
   { label: "Experience", sectionId: "experience" },
   { label: "Projects", sectionId: "projects" },
   { label: "Skills", sectionId: "skills" },
-  { label: "Contact", sectionId: "contact" },
-] as const;
+  { label: "Services", sectionId: "services" },
+  { label: "Contact", href: "/contact" },
+];
+
+export function navHref(item: NavItem): string {
+  return "href" in item ? item.href : `/#${item.sectionId}`;
+}
+
+export const homeSectionIds: readonly string[] = navigation
+  .filter((item): item is HomeSectionNav => "sectionId" in item)
+  .map(({ sectionId }) => sectionId);

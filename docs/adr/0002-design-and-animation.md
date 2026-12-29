@@ -20,6 +20,16 @@ The site should feel like a premium, anime-inspired experience and still load fa
   characters the site uses.
 - Design values, such as colors and sizes, live in `src/app/globals.css`.
 
+### Changed on 2026-12-29, at the owner's request
+
+- Brighter neon accents, and a different layout for each section.
+- A kanji loader and a neon mouse trail. The loader uses per-destination glyphs and real load progress on the first visit;
+  it also covers section scrolls and project route changes. The first brief advised against pointer effects; the owner's
+  later request replaces that for the trail. The trail is a small 2D canvas that only works while something is visible.
+  It never starts on touch devices or with reduced motion, and the normal pointer stays.
+- Drawings are original SVG code, so they stay sharp and can be animated line by line.
+- No new packages.
+
 ## Alternatives
 
 - Three.js and React Three Fiber: a large download for flat, drawn artwork. Can be reconsidered.

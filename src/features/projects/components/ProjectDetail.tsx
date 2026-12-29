@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { ArrowIcon } from "@/components/ui/icons";
 import type { Project } from "../types";
+import { ProjectArt } from "./ProjectArt";
 import { SystemDiagram } from "./SystemDiagram";
 import { TagList } from "./TagList";
 
@@ -36,10 +37,17 @@ export function ProjectDetail({ project, otherProjects }: ProjectDetailProps) {
             All projects
           </Link>
           <p className="mt-10 text-lg font-bold text-accent">{project.category}</p>
-          <h1 className="mt-3 font-display text-[clamp(2.25rem,8.4vw,7rem)] leading-none">
+          <h1 className="relative mt-3 font-display text-[clamp(2.25rem,8.4vw,6.5rem)] leading-none neon-text">
             {project.title}
           </h1>
-          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed lg:text-xl">{project.summary}</p>
+          <div className="grid gap-10 lg:grid-cols-2">
+            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed lg:text-xl">
+              {project.summary}
+            </p>
+            <div className="w-full max-w-lg lg:-mt-6 lg:justify-self-end">
+              <ProjectArt slug={project.slug} />
+            </div>
+          </div>
         </Container>
       </header>
 

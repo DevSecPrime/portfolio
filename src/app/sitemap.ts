@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/env";
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteUrl) return [];
 
-  const paths = ["/", ...getProjects().map((project) => `/projects/${project.slug}`)];
+  const paths = ["/", "/contact", ...getProjects().map((project) => `/projects/${project.slug}`)];
 
   return paths.map((path) => ({ url: `${siteUrl}${path}` }));
 }

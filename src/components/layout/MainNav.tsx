@@ -3,56 +3,54 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navigation } from "@/content/site";
+import { homeSectionIds, navHref, navigation } from "@/content/site";
+import { getSectionAtMiddle } from "@/lib/sectionInView";
 
-/** The section in the middle of the screen, or null when none of the menu's sections is there. */
+/** The last menu section that has reached the middle of the screen, or null above the first one. */
 function useCurrentSection(pathname: string): string | null {
-  const [visible, setVisible] = useState<string | null>(null);
+  const [current, setCurrent] = useState<string | null>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { isIntersecting, target } of entries) {
-          setVisible((current) => {
-            if (isIntersecting) return target.id;
-            return current === target.id ? null : current;
-          });
-        }
-      },
-      { rootMargin: "-50% 0px -50% 0px" },
-    );
-
-    for (const { sectionId } of navigation) {
-      const section = document.getElementById(sectionId);
-      if (section) observer.observe(section);
-    }
+    const update = () => setCurrent(getSectionAtMiddle(homeSectionIds));
+    const sections = homeSectionIds.flatMap((id) => {
+      const section = document.getElementById(id);
+      return section ? [section] : [];
+    });
+    const observer = new IntersectionObserver(update, { rootMargin: "-50% 0px -50% 0px" });
+    sections.forEach((section) => observer.observe(section));
 
     return () => {
       observer.disconnect();
-      setVisible(null);
+      setCurrent(null);
     };
   }, [pathname]);
 
-  return visible;
+  return current;
 }
 
 export function MainNav() {
-  const current = useCurrentSection(usePathname());
+  const pathname = usePathname();
+  const current = useCurrentSection(pathname);
 
   return (
     <nav aria-label="Main" className="hidden md:block">
       <ul className="flex gap-1 lg:gap-3">
-        {navigation.map(({ label, sectionId }) => (
-          <li key={sectionId}>
-            <Link
-              href={`/#${sectionId}`}
-              aria-current={current === sectionId ? "location" : undefined}
-              className="relative inline-flex min-h-11 items-center px-3 text-muted transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-[3px] after:origin-left after:scale-x-0 after:bg-flame after:transition-transform after:duration-300 hover:text-paper aria-[current]:text-paper aria-[current]:after:scale-x-100"
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
+        {navigation.map((item) => {
+          const key = "href" in item ? item.href : item.sectionId;
+          const isCurrent = "href" in item ? pathname === item.href : current === item.sectionId;
+
+          return (
+            <li key={key}>
+              <Link
+                href={navHref(item)}
+                aria-current={isCurrent ? "location" : undefined}
+                className="relative inline-flex min-h-11 items-center px-3 text-muted transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-[3px] after:origin-left after:scale-x-0 after:bg-flame after:transition-transform after:duration-300 hover:text-paper aria-[current]:text-paper aria-[current]:after:scale-x-100"
+              >
+                {item.label}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

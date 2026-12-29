@@ -46,7 +46,7 @@ export type SmokeRenderer = {
 };
 
 /** Smoke is soft, so a small picture that the browser stretches looks the same and costs far less. */
-const RESOLUTION = 0.35;
+const RESOLUTION = 0.25;
 
 /** Prepares the smoke, or returns null when the browser cannot draw it. The still smoke then stays visible. */
 export function createSmokeRenderer(canvas: HTMLCanvasElement): SmokeRenderer | null {

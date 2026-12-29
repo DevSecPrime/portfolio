@@ -14,7 +14,7 @@ export function FlameNode() {
         transformOrigin: "50% 100%",
         duration: 0.6,
         ease: "back.out(2.5)",
-        scrollTrigger: { trigger: flame.current?.parentElement, start: "top 65%", once: true },
+        scrollTrigger: { trigger: flame.current?.parentElement, start: "top 65%" },
       });
     });
   });

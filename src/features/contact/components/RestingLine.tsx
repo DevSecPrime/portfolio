@@ -13,7 +13,7 @@ export function RestingLine() {
         scaleX: 0,
         duration: 1.2,
         ease: "power3.out",
-        scrollTrigger: { trigger: line.current, start: "top 85%", once: true },
+        scrollTrigger: { trigger: line.current, start: "top 85%" },
       });
     });
   });

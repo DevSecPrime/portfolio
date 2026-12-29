@@ -49,3 +49,8 @@ Contact form, blog, content management system, analytics, sound and hosting.
 ## Open questions
 
 See [requirements](../requirements.md#open-questions).
+
+## Changes after approval
+
+- 2026-12-29: visual refresh requested by the owner. See [ADR 0002](../adr/0002-design-and-animation.md).
+- 2026-12-29: kanji loader on first paint and on section or project navigation, with glyphs in `src/content/loader.ts`.

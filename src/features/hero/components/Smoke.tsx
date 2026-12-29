@@ -16,9 +16,9 @@ export function Smoke() {
 
       let isOnScreen = false;
       let frame = 0;
-      // Smoke is slow, so every second frame is enough. Hidden tabs stop the ticker by themselves.
+      // Smoke is slow, so every fourth frame is enough. Hidden tabs stop the ticker by themselves.
       const draw = (time: number) => {
-        if (isOnScreen && frame++ % 2 === 0) renderer.draw(time);
+        if (isOnScreen && frame++ % 4 === 0) renderer.draw(time);
       };
 
       const visibility = new IntersectionObserver(([entry]) => {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { navigation } from "@/content/site";
+import { navHref, navigation } from "@/content/site";
 
 const buttonStyle = "inline-flex min-h-11 items-center px-3 font-bold";
 
@@ -33,17 +33,20 @@ export function MobileMenu() {
         </div>
         <nav aria-label="Main">
           <ul className="mt-6 grid gap-2">
-            {navigation.map(({ label, sectionId }) => (
-              <li key={sectionId}>
-                <Link
-                  href={`/#${sectionId}`}
-                  onClick={close}
-                  className="flex min-h-16 items-center border-b border-ink-line font-display text-3xl"
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
+            {navigation.map((item) => {
+              const key = "href" in item ? item.href : item.sectionId;
+              return (
+                <li key={key}>
+                  <Link
+                    href={navHref(item)}
+                    onClick={close}
+                    className="flex min-h-16 items-center border-b border-ink-line font-display text-3xl"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </dialog>

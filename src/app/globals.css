@@ -8,10 +8,10 @@
   --color-paper-line: #bfb8a6;
   --color-muted: #aaa69b;
   --color-muted-on-paper: #4c4942;
-  --color-water: #4fa3c7;
+  --color-water: #38c6f4;
   --color-water-deep: #1c5a78;
-  --color-flame: #e8743b;
-  --color-energy: #8e7bef;
+  --color-flame: #ff6b35;
+  --color-energy: #a685ff;
 
   --font-display: var(--font-dela), "Hiragino Sans", "Arial Black", sans-serif;
   --font-body: var(--font-zen), system-ui, sans-serif;
@@ -55,7 +55,7 @@
     color: var(--color-paper);
     font-family: var(--font-body);
     font-size: 100%;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 4rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -88,6 +88,17 @@
     color: var(--color-ink);
   }
 
+  /* A section that a menu link moved to takes focus, but it is not something to operate. */
+  body:focus,
+  section:focus {
+    outline: none;
+  }
+
+  /* Set by pageLoading.ts. The layout keeps its place, so nothing moves. */
+  img[data-failed] {
+    visibility: hidden;
+  }
+
   :focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 4px;
@@ -97,9 +108,140 @@
 /* Still smoke. It is always there, so the opening looks finished without the animated effect. */
 @utility smoke-still {
   background-image:
-    radial-gradient(60% 45% at 15% 95%, rgb(79 163 199 / 0.2), transparent 70%),
-    radial-gradient(50% 40% at 60% 100%, rgb(142 123 239 / 0.18), transparent 70%),
+    radial-gradient(60% 45% at 15% 95%, rgb(56 198 244 / 0.16), transparent 70%),
+    radial-gradient(50% 40% at 60% 100%, rgb(166 133 255 / 0.18), transparent 70%),
     radial-gradient(45% 35% at 90% 15%, rgb(237 232 220 / 0.08), transparent 70%);
+}
+
+/* Neon: a bright core with a soft halo in the section's accent color. */
+@utility neon-text {
+  text-shadow:
+    0 0 0.12em color-mix(in srgb, var(--accent) 70%, transparent),
+    0 0 0.5em color-mix(in srgb, var(--accent) 45%, transparent);
+}
+@utility neon-box {
+  box-shadow:
+    0 0 0.75rem color-mix(in srgb, var(--accent) 55%, transparent),
+    inset 0 0 0.75rem color-mix(in srgb, var(--accent) 20%, transparent);
+}
+@utility neon-art {
+  filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--accent) 75%, transparent));
+}
+
+/* Letters drawn only as a line, in the current text color. */
+@utility text-outline {
+  -webkit-text-stroke: 0.03em currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Dots like the shading in printed manga. */
+@utility halftone {
+  background-image: radial-gradient(currentColor 22%, transparent 24%);
+  background-size: 9px 9px;
+}
+
+/*
+ * Kanji loader. Initial load: html[data-loading]. Navigation: html[data-nav-transition].
+ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.preloader-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+}
+
+.preloader-kanji-content {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(22rem, 78vw);
+  aspect-ratio: 1;
+}
+
+.preloader-kanji-glyph {
+  grid-area: 1 / 1;
+  font-family: var(--font-marks);
+  font-size: clamp(7rem, 28vw, 14rem);
+  line-height: 1;
+  color: var(--color-paper);
+}
+
+.preloader-kanji-fill {
+  background: linear-gradient(
+    165deg,
+    var(--color-water) 0%,
+    var(--color-energy) 45%,
+    var(--color-flame) 100%
+  );
+  background-size: 100% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: loader-gradient-flow 2.8s ease-in-out infinite;
+  clip-path: inset(calc(100% - var(--progress, 0) * 100%) 0 0 0);
+  filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--color-energy) 55%, transparent));
+}
+
+@keyframes loader-gradient-flow {
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+}
+
+/* The page's own entrance waits until the initial loader opens. */
+[data-loading=""] main * {
+  animation-play-state: paused;
+}
+
+[data-loading="leaving"] .preloader-kanji,
+[data-nav-transition="leaving"] .preloader-kanji {
+  pointer-events: none;
+}
+
+[data-loading="leaving"] .preloader-kanji-content,
+[data-nav-transition="leaving"] .preloader-kanji-content {
+  animation: loader-kanji-exit 0.9s cubic-bezier(0.7, 0, 0.15, 1) both;
+}
+
+[data-loading="leaving"] .preloader-backdrop,
+[data-nav-transition="leaving"] .preloader-backdrop {
+  animation: loader-backdrop-exit 0.9s ease-out both;
+}
+
+[data-nav-transition] {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-kanji-fill {
+    animation: none;
+  }
+}
+
+@keyframes loader-kanji-exit {
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes loader-backdrop-exit {
+  to {
+    opacity: 0;
+  }
 }
 
 /*

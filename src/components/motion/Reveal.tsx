@@ -27,7 +27,7 @@ export function Reveal({ children, className, stagger = false }: RevealProps) {
           duration: 0.7,
           ease: "power3.out",
           stagger: 0.08,
-          scrollTrigger: { trigger: element, start: "top 88%", once: true },
+          scrollTrigger: { trigger: element, start: "top 88%" },
         });
       });
     },

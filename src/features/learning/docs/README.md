@@ -9,6 +9,7 @@ Topics the owner is learning or curious about, kept apart from professional skil
 | `index.ts` | What other code may import from this module |
 | `types.ts` | The fields of a group |
 | `components/Learning.tsx` | The section |
+| `components/Steps.tsx` | The groups as rising steps |
 
 ## Content
 
