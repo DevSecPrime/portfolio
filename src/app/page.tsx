@@ -5,6 +5,7 @@ import { interests } from "@/content/interests";
 import { learningGroups } from "@/content/learning";
 import { processSteps } from "@/content/process";
 import { heroFacts, sectionHeadings, site } from "@/content/site";
+import { services } from "@/content/services";
 import { skillGroups } from "@/content/skills";
 import { About } from "@/features/about";
 import { Contact } from "@/features/contact";
@@ -14,6 +15,7 @@ import { Interests } from "@/features/interests";
 import { Learning } from "@/features/learning";
 import { Process } from "@/features/process";
 import { getProjects, ProjectShowcase } from "@/features/projects";
+import { Services } from "@/features/services";
 import { Skills } from "@/features/skills";
 import { createPersonJsonLd } from "@/lib/structuredData";
 
@@ -39,6 +41,7 @@ export default function HomePage() {
       <Skills heading={sectionHeadings.skills} groups={skillGroups} filters={projects} />
       <Process heading={sectionHeadings.process} steps={processSteps} />
       <ProjectShowcase heading={sectionHeadings.projects} projects={projects} />
+      <Services heading={sectionHeadings.services} services={services} />
       <ExperienceTimeline
         heading={sectionHeadings.experience}
         experience={experience}

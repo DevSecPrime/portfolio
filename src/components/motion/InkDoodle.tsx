@@ -5,10 +5,10 @@ import { gsap, MOTION_MOUSE, useGSAP } from "@/lib/motion";
 import { createDoodleTrail } from "./doodleTrail";
 
 /**
- * A neon doodle that follows the mouse. The normal pointer stays, and clicks pass straight through.
+ * A brush stroke that follows the mouse. The normal pointer stays, and clicks pass straight through.
  * Touch devices and visitors who ask for less motion never start it. It only works while something is visible.
  */
-export function NeonDoodle() {
+export function InkDoodle() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useGSAP(() => {
@@ -54,7 +54,7 @@ export function NeonDoodle() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      data-testid="neon-doodle"
+      data-testid="ink-doodle"
       className="pointer-events-none fixed inset-0 z-50 size-full"
     />
   );

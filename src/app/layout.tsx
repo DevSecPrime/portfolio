@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { NeonDoodle } from "@/components/motion/NeonDoodle";
+import { InkDoodle } from "@/components/motion/InkDoodle";
 import { SiteLoader } from "@/components/motion/SiteLoader";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <SmoothScroll />
-        <NeonDoodle />
+        <InkDoodle />
         <SiteLoader />
       </body>
     </html>

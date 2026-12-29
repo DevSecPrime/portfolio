@@ -1,17 +1,21 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { gsap, MOTION_ALLOWED, MOTION_DESKTOP, useGSAP } from "@/lib/motion";
+import { HeroWord } from "./HeroWord";
+import { ScriptToggle } from "./ScriptToggle";
 
 type HeroSceneProps = {
   backdrop: ReactNode;
   sun: ReactNode;
-  word: ReactNode;
+  word: { english: string; japanese: string };
   figure: ReactNode;
 };
 
 /** Gives the layers of the opening depth: they part when the page scrolls, and follow the mouse a little. */
 export function HeroScene({ backdrop, sun, word, figure }: HeroSceneProps) {
+  const [isJapanese, setIsJapanese] = useState(false);
+  const [hasChanged, setHasChanged] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const sunLayer = useRef<HTMLDivElement>(null);
   const wordLayer = useRef<HTMLDivElement>(null);
@@ -72,11 +76,22 @@ export function HeroScene({ backdrop, sun, word, figure }: HeroSceneProps) {
         {sun}
       </div>
       <div ref={wordLayer} className="absolute inset-0">
-        {word}
+        <HeroWord
+          word={isJapanese ? word.japanese : word.english}
+          isJapanese={isJapanese}
+          delay={hasChanged ? 0 : 0.55}
+        />
       </div>
       <div ref={figureLayer} className="pointer-events-none absolute inset-0">
         {figure}
       </div>
+      <ScriptToggle
+        isJapanese={isJapanese}
+        onToggle={() => {
+          setHasChanged(true);
+          setIsJapanese(!isJapanese);
+        }}
+      />
     </div>
   );
 }

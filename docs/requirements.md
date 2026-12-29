@@ -25,5 +25,5 @@
 3. **Interests:** one true sentence for each. Does "Exploring" mean new places?
 4. **LinkedIn:** the owner should check that it matches the resume.
 5. **Hosting:** where the site will run and on which domain.
-6. **Services:** the section was removed, because some offers were not confirmed. Which services are real?
+6. **Services:** the owner should check the texts, and that the job contract allows offering own services.
 7. **Other projects:** the picture folders for four more projects are empty. May they be shown, and what was done in them?

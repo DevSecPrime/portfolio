@@ -12,8 +12,9 @@ Terms used in this project and their exact meaning. Add a term when it enters th
 | Enso | The brush circle, a sign from Japanese calligraphy. Used in the loader and in Process |
 | Wheel | The family crest beside the skills. One petal for each group |
 | System map | The drawing of a project: people, backend, data and services |
+| Noren | The shop curtain with a sign. One for each service |
 | Folding screen | The five painted panels in "Beyond code" (byobu) |
-| Mouse trail (doodle) | The drawn lines that follow the mouse |
+| Mouse trail (doodle) | The red brush stroke that follows the mouse, with a few petals and brush circles |
 
 ## Process terms
 

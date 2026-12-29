@@ -10,9 +10,9 @@ export async function scrollThrough(page: Page) {
   });
 }
 
-/** How many pixels of the neon pointer trail are visible right now. */
+/** How many pixels of the pointer trail are visible right now. */
 export async function countDoodlePixels(page: Page): Promise<number> {
-  return page.getByTestId("neon-doodle").evaluate((canvas: HTMLCanvasElement) => {
+  return page.getByTestId("ink-doodle").evaluate((canvas: HTMLCanvasElement) => {
     const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
     return data.filter((value, index) => index % 4 === 3 && value > 0).length;
   });

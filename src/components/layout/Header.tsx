@@ -15,7 +15,7 @@ export function Header() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className={`${pill} inline-flex gap-2.5 justify-self-start pr-5 pl-4`}>
           <span aria-hidden="true" className="size-3.5 rounded-full bg-vermilion" />
-          <span className="font-display text-lg leading-none">{site.name}</span>
+          <span className="font-display text-lg leading-none whitespace-nowrap">{site.name}</span>
           <span className="sr-only">, home</span>
         </Link>
         <MainNav className={`${pill} hidden lg:flex`} />

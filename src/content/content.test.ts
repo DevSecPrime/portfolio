@@ -5,6 +5,7 @@ import { interests } from "./interests";
 import { learningGroups } from "./learning";
 import { processSteps } from "./process";
 import { projects } from "./projects";
+import { services } from "./services";
 import { navigation, sectionHeadings, site } from "./site";
 import { skillGroups } from "./skills";
 
@@ -36,6 +37,24 @@ it("lists every skill once", () => {
   expect(new Set(names).size).toBe(names.length);
 });
 
+it("offers only services that a project proves, with tools that are really used", () => {
+  const known = [
+    ...skillGroups.flatMap(({ skills }) => skills.filter(({ isLearning }) => !isLearning)),
+    ...projects.flatMap(({ technologies }) => technologies.map((name) => ({ name }))),
+  ].map(({ name }) => name);
+  const slugs = projects.map(({ slug }) => slug);
+
+  for (const { slug, tools, proof } of services) {
+    expect(
+      tools.filter((tool) => !known.includes(tool)),
+      slug,
+    ).toEqual([]);
+    expect(proof.length, slug).toBeGreaterThan(0);
+    expect(proof.every(({ projectSlug }) => slugs.includes(projectSlug))).toBe(true);
+  }
+  expect(new Set(services.map(({ slug }) => slug)).size).toBe(services.length);
+});
+
 it("contains no phone number or full date, such as a date of birth", () => {
   const text = JSON.stringify([
     site,
@@ -45,6 +64,7 @@ it("contains no phone number or full date, such as a date of birth", () => {
     experience,
     education,
     projects,
+    services,
     skillGroups,
     learningGroups,
     interests,

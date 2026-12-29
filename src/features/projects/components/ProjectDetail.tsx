@@ -1,8 +1,7 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { ArrowIcon } from "@/components/ui/icons";
+import { TitledBlock } from "@/components/ui/TitledBlock";
 import type { Project } from "../types";
 import { SystemMap } from "./SystemMap";
 import { SystemStack } from "./SystemStack";
@@ -40,11 +39,11 @@ export function ProjectDetail({ project, otherProjects }: ProjectDetailProps) {
       </header>
 
       <Container className="space-y-20 py-16 md:space-y-28 md:py-24">
-        <Block title="The product">
+        <TitledBlock title="The product">
           <p className="max-w-[60ch] text-xl leading-relaxed">{project.context}</p>
-        </Block>
+        </TitledBlock>
 
-        <Block title="What I did">
+        <TitledBlock title="What I did">
           <ul className="max-w-[65ch] space-y-4 text-lg leading-relaxed">
             {project.contributions.map((item) => (
               <li key={item} className="border-t border-ink-line pt-4">
@@ -52,7 +51,7 @@ export function ProjectDetail({ project, otherProjects }: ProjectDetailProps) {
               </li>
             ))}
           </ul>
-        </Block>
+        </TitledBlock>
 
         <section>
           <h2 className="font-display text-heading">How it fits together</h2>
@@ -65,7 +64,7 @@ export function ProjectDetail({ project, otherProjects }: ProjectDetailProps) {
           </p>
         </section>
 
-        <Block title="What it had to handle">
+        <TitledBlock title="What it had to handle">
           <dl className="space-y-8">
             {project.challenges.map(({ title, text }) => (
               <div key={title}>
@@ -74,9 +73,9 @@ export function ProjectDetail({ project, otherProjects }: ProjectDetailProps) {
               </div>
             ))}
           </dl>
-        </Block>
+        </TitledBlock>
 
-        <Block title="Main features">
+        <TitledBlock title="Main features">
           <ul className="grid gap-x-8 gap-y-3 text-lg sm:grid-cols-2">
             {project.features.map((feature) => (
               <li key={feature} className="border-t border-ink-line pt-3">
@@ -84,11 +83,11 @@ export function ProjectDetail({ project, otherProjects }: ProjectDetailProps) {
               </li>
             ))}
           </ul>
-        </Block>
+        </TitledBlock>
 
-        <Block title="Built with">
+        <TitledBlock title="Built with">
           <TagList items={project.technologies} />
-        </Block>
+        </TitledBlock>
       </Container>
 
       {otherProjects.length > 0 ? (
@@ -108,14 +107,5 @@ export function ProjectDetail({ project, otherProjects }: ProjectDetailProps) {
         </nav>
       ) : null}
     </article>
-  );
-}
-
-function Block({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <Reveal className="grid gap-6 lg:grid-cols-12">
-      <h2 className="font-display text-heading lg:col-span-4">{title}</h2>
-      <div className="lg:col-span-8">{children}</div>
-    </Reveal>
   );
 }

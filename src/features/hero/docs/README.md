@@ -9,7 +9,8 @@ The opening of the home page: a red sun, one oversized word, the portrait, the h
 | `index.ts` | What other code may import from this module |
 | `components/Hero.tsx` | Layout and order of the entrance, which is plain CSS and runs from back to front |
 | `components/HeroScene.tsx` | Depth: the layers move with scrolling and a little with the mouse |
-| `components/HeroWord.tsx` | The large word, and the button that changes its script |
+| `components/HeroWord.tsx` | The large word |
+| `components/ScriptToggle.tsx` | The button that changes the script of the word. It has a fixed place |
 | `components/Petals.tsx` | The falling petals. Decoration only |
 | `components/ScrollHint.tsx` | The thread that leads down to About. Large screens only |
 

@@ -26,7 +26,7 @@ One strong picture on each screen, a lot of calm space, and scenes that answer t
 
 ## Removed
 
-- Services: some offers were not confirmed by the resume.
+- The old Services section: some offers were not confirmed by the resume. A new one came on 2026-12-30, see below.
 - The contact form and its page: it showed success but never sent anything. `/contact` now leads to the section.
 - The loader between sections: it hid the page for about three seconds on each click, and could stay stuck.
 
@@ -39,3 +39,10 @@ One strong picture on each screen, a lot of calm space, and scenes that answer t
 5. Every menu link, also from a project page, lands at the start of its section.
 
 The browser tests in `tests/e2e/` cover these points.
+
+## Added on 2026-12-30: Services
+
+- Section "What I can help with" between Projects and Experience, with six services as shop curtains (noren).
+- A "Learn more" page for each service: what the client gets, how the owner works, where it was done before, and tools.
+- Only work proven by a project. A test checks the tools and projects of each service.
+- Inspired by the structure of https://uniqualitech.com/. No text, numbers or client names were taken from it.

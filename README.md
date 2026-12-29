@@ -28,11 +28,12 @@ Before the first browser test, run `npx playwright install chromium --only-shell
 | Projects | `src/content/projects.ts` |
 | Skills | `src/content/skills.ts` |
 | Work process | `src/content/process.ts` |
+| Services and their pages | `src/content/services.ts` |
 | Learning topics | `src/content/learning.ts` |
 | Interests | `src/content/interests.ts` |
 | Colors, fonts and sizes | `src/app/globals.css` |
 | Loader and its time limits | `src/components/motion/SiteLoader.tsx`, `src/lib/pageLoading.ts` |
-| Mouse trail | `src/components/motion/NeonDoodle.tsx`, `doodleTrail.ts` |
+| Mouse trail | `src/components/motion/InkDoodle.tsx`, `doodleTrail.ts` |
 | Pictures | `public/images/` |
 
 ### Add the resume
@@ -47,6 +48,7 @@ Before the first browser test, run `npx playwright install chromium --only-shell
 |---|---|---|
 | Hero | The opening | [README](src/features/hero/docs/README.md) |
 | About | Introduction and short facts | [README](src/features/about/docs/README.md) |
+| Services | Six services, and a "Learn more" page for each | [README](src/features/services/docs/README.md) |
 | Experience | Work and education timeline | [README](src/features/experience/docs/README.md) |
 | Projects | Project showcase and one page per project | [README](src/features/projects/docs/README.md) |
 | Skills | Six groups of skills and a wheel that shows them | [README](src/features/skills/docs/README.md) |

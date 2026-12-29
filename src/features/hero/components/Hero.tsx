@@ -2,7 +2,6 @@ import Image from "next/image";
 import { PlayInView } from "@/components/motion/PlayInView";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroScene } from "./HeroScene";
-import { HeroWord } from "./HeroWord";
 import { Petals } from "./Petals";
 import { ScrollHint } from "./ScrollHint";
 
@@ -35,7 +34,7 @@ export function Hero({ name, headline, intro, word, facts }: HeroProps) {
             style={{ "--delay": "0.05s" }}
           />
         }
-        word={<HeroWord {...word} />}
+        word={word}
         figure={
           <div className="absolute bottom-[27%] left-1/2 aspect-[1100/1414] h-[47cqh] -translate-x-1/2 lg:bottom-0 lg:h-[80cqh]">
             <Image

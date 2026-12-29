@@ -71,7 +71,7 @@ test.describe("the loader", () => {
   });
 });
 
-test.describe("the neon doodle", () => {
+test.describe("the ink doodle", () => {
   test("follows the mouse, fades away and lets clicks through", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".loader")).toBeHidden();

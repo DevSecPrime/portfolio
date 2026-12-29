@@ -31,6 +31,7 @@ src/content  ->  src/features/<name>  ->  src/app  ->  visitor
 |---|---|
 | `/` | All sections. Menu links point to a section, such as `/#projects` |
 | `/projects/<slug>` | One project |
+| `/services/<slug>` | One service |
 | `/contact` | Redirects to `/#contact` (`next.config.ts`) |
 
 ## Animation

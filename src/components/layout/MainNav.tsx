@@ -58,7 +58,7 @@ export function MainNav({ className }: { className: string }) {
             <Link
               href={`/#${sectionId}`}
               aria-current={current === sectionId ? "location" : undefined}
-              className="relative inline-flex min-h-12 items-center px-4 text-[0.9375rem] text-paper/80 transition-colors duration-300 hover:text-paper aria-[current]:text-ink xl:px-5"
+              className="relative inline-flex min-h-12 items-center px-2.5 text-[0.9375rem] text-paper/80 transition-colors duration-300 hover:text-paper aria-[current]:text-ink xl:px-[1.125rem]"
             >
               {label}
             </Link>

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { services } from "../../src/content/services";
 import { sectionHeadings, site } from "../../src/content/site";
 import { countDoodlePixels, scrollThrough } from "./helpers";
 
@@ -7,6 +8,7 @@ const pages = [
   { path: "/", heading: "I build the part of the app you never see." },
   { path: "/projects/drive2deliver", heading: "Drive2Deliver" },
   { path: "/projects/simo", heading: "SIMO" },
+  ...services.map(({ slug, title }) => ({ path: `/services/${slug}`, heading: title })),
 ];
 
 const sections = Object.values(sectionHeadings).map(({ title }) => title);
@@ -47,7 +49,7 @@ for (const { path, heading } of pages) {
   });
 }
 
-for (const path of ["/missing", "/projects/missing", "/about"]) {
+for (const path of ["/missing", "/projects/missing", "/services/missing", "/about"]) {
   test(`${path} shows the not-found page`, async ({ page }) => {
     const response = await page.goto(path);
 
@@ -108,6 +110,21 @@ test("a project opens from the home page and links to the other one", async ({ p
   ).toBeInViewport();
 });
 
+test("a service opens its own page, which leads to a project and back", async ({ page }) => {
+  await page.goto("/#services");
+  await page.getByRole("link", { name: "Learn more about Payments" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Payments" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: /^SIMO/ })).toHaveAttribute(
+    "href",
+    "/projects/simo",
+  );
+
+  await page.getByRole("link", { name: "All services" }).click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: sectionHeadings.services.title }),
+  ).toBeInViewport();
+});
+
 test("choosing a project highlights its skills with the keyboard", async ({ page }) => {
   await page.goto("/#skills");
   const button = page.getByRole("button", { name: "Used in SIMO" });
@@ -122,8 +139,12 @@ test("choosing a project highlights its skills with the keyboard", async ({ page
 
 test("the large word in the opening changes script", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Show the large word in Japanese" }).click();
+  const button = page.getByRole("button", { name: "Show the large word in Japanese" });
+  const before = await button.boundingBox();
+  await button.click();
   await expect(page.locator("#hero")).toContainText("バックエンド");
+  // The Japanese word is smaller, but the button may not move.
+  expect(await button.boundingBox()).toEqual(before);
 });
 
 test("the contact section leads to email, GitHub and LinkedIn", async ({ page }) => {

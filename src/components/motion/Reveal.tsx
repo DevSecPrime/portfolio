@@ -22,9 +22,10 @@ export function Reveal({ children, className, stagger = false }: RevealProps) {
         if (!element || element.getBoundingClientRect().top < window.innerHeight) return;
 
         const targets = stagger ? element.children : element;
-        gsap.set(targets, { autoAlpha: 0, y: 32 });
+        // Only see-through, not hidden, so keyboards and screen readers can still reach it.
+        gsap.set(targets, { opacity: 0, y: 32 });
         gsap.to(targets, {
-          autoAlpha: 1,
+          opacity: 1,
           y: 0,
           duration: 0.7,
           ease: "power3.out",
