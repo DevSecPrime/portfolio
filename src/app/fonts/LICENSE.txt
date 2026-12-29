@@ -1,4 +1,4 @@
 Fonts in this folder, limited to the characters the site uses. Both are under the SIL Open Font License 1.1: https://openfontlicense.org
 
-Dela Gothic One: Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+Shippori Mincho B1: Copyright 2021 The Shippori Mincho Project Authors (https://github.com/fontdasu/ShipporiMincho)
 Zen Kaku Gothic New: Copyright 2022 The Zen Kaku Gothic Project Authors (https://github.com/googlefonts/zen-kakugothic)

@@ -1,6 +1,7 @@
 # Spec 0001: Portfolio site
 
 - Status: Approved by the owner on 2026-12-28
+- Look and section order replaced by [spec 0002](0002-japanese-redesign.md). The content rules still apply
 - Source: `prompts/PORTFOLIO_REQUIREMENTS.md`, the owner's resume and the owner's answers
 
 ## Problem

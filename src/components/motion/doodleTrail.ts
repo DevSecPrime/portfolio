@@ -5,7 +5,7 @@ const DOODLE_LIFE = 900;
 const DOODLE_GAP = 170;
 const MAX_DOODLES = 8;
 
-const COLORS = ["#38c6f4", "#a685ff", "#ff6b35"] as const;
+const COLORS = ["#ea4a30", "#f1e9da", "#8f7bff"] as const;
 
 type Point = { x: number; y: number; time: number };
 type Doodle = Point & { shape: number; color: string; turn: number };

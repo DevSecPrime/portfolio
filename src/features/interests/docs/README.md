@@ -1,19 +1,19 @@
 # Interests module
 
-The "Beyond code" section: personal interests as one page of a manga.
+The "Beyond code" section: a painted folding screen (byobu) with one interest on each panel.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `index.ts` | What other code may import from this module |
-| `components/Interests.tsx` | The section, and the shape and color of each panel |
-| `components/InterestArt.tsx` | One original drawing per interest, found by its name |
+| `types.ts` | Shape of an interest |
+| `components/Interests.tsx` | The panels, which widen under the mouse |
+| `components/PanelScene.tsx` | The painting on each panel |
 
 ## Content
 
-Edit `src/content/interests.ts`. Add only interests the owner has confirmed. A new or renamed interest shows a star until it gets
-its own drawing in `InterestArt.tsx`.
+Edit `src/content/interests.ts`. Only confirmed interests, and no claims about them. `scene` chooses the painting. The heading is in `sectionHeadings` in `src/content/site.ts`.
 
 ## Tests
 

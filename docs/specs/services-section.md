@@ -1,5 +1,7 @@
 # Services home section
 
+> **Replaced** on 2026-12-29 by [spec 0002](0002-japanese-redesign.md). Kept for history.
+
 **Status:** Approved (placement after Skills; in main nav before Contact).  
 **Track:** Standard.
 

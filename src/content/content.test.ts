@@ -3,9 +3,9 @@ import { about } from "./about";
 import { education, experience } from "./experience";
 import { interests } from "./interests";
 import { learningGroups } from "./learning";
+import { processSteps } from "./process";
 import { projects } from "./projects";
-import { navigation, site } from "./site";
-import { serviceOfferings } from "./services";
+import { navigation, sectionHeadings, site } from "./site";
 import { skillGroups } from "./skills";
 
 it("gives every project its own address", () => {
@@ -15,24 +15,31 @@ it("gives every project its own address", () => {
 });
 
 it("only links projects to skills that are listed", () => {
-  const known = skillGroups.flatMap(({ skills }) => skills);
+  const known = skillGroups.flatMap(({ skills }) => skills.map(({ name }) => name));
 
   expect(projects.flatMap(({ skills }) => skills).filter((name) => !known.includes(name))).toEqual(
     [],
   );
 });
 
-it("keeps technologies that are still being learned out of the skills", () => {
+it("labels exactly the tools that are still being learned", () => {
   const learning = learningGroups.flatMap(({ topics }) => topics);
 
-  expect(skillGroups.flatMap(({ skills }) => skills).filter((s) => learning.includes(s))).toEqual(
-    [],
-  );
+  for (const { name, isLearning = false } of skillGroups.flatMap(({ skills }) => skills)) {
+    expect(isLearning, name).toBe(learning.includes(name));
+  }
+});
+
+it("lists every skill once", () => {
+  const names = skillGroups.flatMap(({ skills }) => skills.map(({ name }) => name));
+
+  expect(new Set(names).size).toBe(names.length);
 });
 
 it("contains no phone number or full date, such as a date of birth", () => {
   const text = JSON.stringify([
     site,
+    sectionHeadings,
     navigation,
     about,
     experience,
@@ -41,7 +48,7 @@ it("contains no phone number or full date, such as a date of birth", () => {
     skillGroups,
     learningGroups,
     interests,
-    serviceOfferings,
+    processSteps,
   ]);
 
   expect(text).not.toMatch(/\+\d{2}|\d{10}/);

@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { homeSectionIds, navHref, navigation } from "@/content/site";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { homeSectionIds, navigation } from "@/content/site";
 import { getSectionAtMiddle } from "@/lib/sectionInView";
 
-/** The last menu section that has reached the middle of the screen, or null above the first one. */
+/** The last menu section that has reached the middle of the screen. */
 function useCurrentSection(pathname: string): string | null {
   const [current, setCurrent] = useState<string | null>(null);
 
@@ -28,29 +28,42 @@ function useCurrentSection(pathname: string): string | null {
   return current;
 }
 
-export function MainNav() {
+export function MainNav({ className }: { className: string }) {
   const pathname = usePathname();
   const current = useCurrentSection(pathname);
+  const list = useRef<HTMLUListElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
+
+  // Slides the marker behind the current link.
+  useLayoutEffect(() => {
+    const link = list.current?.querySelector<HTMLElement>("[aria-current]");
+    const element = marker.current;
+    if (!element) return;
+    element.style.opacity = link ? "1" : "0";
+    if (!link) return;
+    element.style.width = `${link.offsetWidth}px`;
+    element.style.transform = `translateX(${link.offsetLeft}px)`;
+  }, [current]);
 
   return (
-    <nav aria-label="Main" className="hidden min-w-0 md:block">
-      <ul className="flex flex-wrap justify-end gap-0.5 lg:gap-2">
-        {navigation.map((item) => {
-          const key = "href" in item ? item.href : item.sectionId;
-          const isCurrent = "href" in item ? pathname === item.href : current === item.sectionId;
-
-          return (
-            <li key={key}>
-              <Link
-                href={navHref(item)}
-                aria-current={isCurrent ? "location" : undefined}
-                className="relative inline-flex min-h-11 items-center px-2 text-sm text-muted transition-colors after:absolute after:inset-x-2 after:bottom-1 after:h-[3px] after:origin-left after:scale-x-0 after:bg-flame after:transition-transform after:duration-300 hover:text-paper aria-[current]:text-paper aria-[current]:after:scale-x-100 lg:px-3 lg:text-base"
-              >
-                {item.label}
-              </Link>
-            </li>
-          );
-        })}
+    <nav aria-label="Main" className={`relative ${className}`}>
+      <span
+        ref={marker}
+        aria-hidden="true"
+        className="absolute inset-y-1 left-0 rounded-full bg-paper opacity-0 transition-[transform,width,opacity] duration-500 ease-out-soft"
+      />
+      <ul ref={list} className="flex px-1.5">
+        {navigation.map(({ label, sectionId }) => (
+          <li key={sectionId}>
+            <Link
+              href={`/#${sectionId}`}
+              aria-current={current === sectionId ? "location" : undefined}
+              className="relative inline-flex min-h-12 items-center px-4 text-[0.9375rem] text-paper/80 transition-colors duration-300 hover:text-paper aria-[current]:text-ink xl:px-5"
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );

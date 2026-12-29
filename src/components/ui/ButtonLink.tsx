@@ -8,16 +8,16 @@ type ButtonLinkProps = {
 };
 
 const base =
-  "inline-flex min-h-12 items-center justify-center border-2 px-6 py-2 font-bold transition duration-200 hover:neon-box";
+  "inline-flex min-h-12 items-center justify-center rounded-full border px-7 py-2 font-bold transition-colors duration-200";
 
 const variants = {
-  solid: "border-paper bg-paper text-ink hover:border-flame hover:bg-flame",
-  outline: "border-paper/60 text-paper hover:border-flame hover:text-flame",
+  solid: "border-vermilion bg-vermilion text-ink hover:border-paper hover:bg-paper",
+  outline: "border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-ink",
 };
 
 export function ButtonLink({ href, children, variant = "solid" }: ButtonLinkProps) {
   return (
-    <Link href={href} data-accent="flame" className={`${base} ${variants[variant]}`}>
+    <Link href={href} className={`${base} ${variants[variant]}`}>
       {children}
     </Link>
   );

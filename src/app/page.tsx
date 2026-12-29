@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { TechRibbons } from "@/components/motion/TechRibbons";
 import { about } from "@/content/about";
 import { education, experience } from "@/content/experience";
-// import { interests } from "@/content/interests";
+import { interests } from "@/content/interests";
 import { learningGroups } from "@/content/learning";
-import { site } from "@/content/site";
+import { processSteps } from "@/content/process";
+import { heroFacts, sectionHeadings, site } from "@/content/site";
+import { skillGroups } from "@/content/skills";
 import { About } from "@/features/about";
-import { ContactTeaser } from "@/features/contact";
+import { Contact } from "@/features/contact";
 import { ExperienceTimeline } from "@/features/experience";
 import { Hero } from "@/features/hero";
-// import { Interests } from "@/features/interests";
+import { Interests } from "@/features/interests";
 import { Learning } from "@/features/learning";
+import { Process } from "@/features/process";
 import { getProjects, ProjectShowcase } from "@/features/projects";
-import { Services } from "@/features/services";
 import { Skills } from "@/features/skills";
 import { createPersonJsonLd } from "@/lib/structuredData";
 
@@ -29,22 +30,23 @@ export default function HomePage() {
       />
       <Hero
         name={site.name}
-        jobTitle={site.jobTitle}
         headline={site.headline}
-        headlineGlow={site.headlineGlow}
         intro={site.intro}
+        word={site.heroWord}
+        facts={heroFacts}
       />
-      <About content={about} />
-      <div className="h-14 md:h-24" />
-      <ExperienceTimeline experience={experience} education={education} />
-      <TechRibbons items={projects.map(({ technologies }) => technologies)} />
-      <ProjectShowcase projects={projects} />
-      <Skills filters={projects.map(({ slug, title, skills }) => ({ slug, title, skills }))} />
-      <Services />
-      <Learning groups={learningGroups} />
-      {/* Beyond code — hidden for now; restore Interests import above when showing again */}
-      {/* <Interests interests={interests} /> */}
-      <ContactTeaser email={site.email} />
+      <About heading={sectionHeadings.about} content={about} />
+      <Skills heading={sectionHeadings.skills} groups={skillGroups} filters={projects} />
+      <Process heading={sectionHeadings.process} steps={processSteps} />
+      <ProjectShowcase heading={sectionHeadings.projects} projects={projects} />
+      <ExperienceTimeline
+        heading={sectionHeadings.experience}
+        experience={experience}
+        education={education}
+      />
+      <Learning heading={sectionHeadings.learning} groups={learningGroups} />
+      <Interests heading={sectionHeadings.interests} interests={interests} />
+      <Contact heading={sectionHeadings.contact} {...site} />
     </>
   );
 }

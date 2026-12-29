@@ -22,17 +22,17 @@ Before the first browser test, run `npx playwright install chromium --only-shell
 
 | Change | Place |
 |---|---|
-| Name, headline, intro, links, menu, header wordmark (`brandName`) | `src/content/site.ts` |
+| Name, Japanese name in the footer, headline, large word, intro, links, menu, section headings | `src/content/site.ts` |
 | About text | `src/content/about.ts` |
 | Work experience and education | `src/content/experience.ts` |
 | Projects | `src/content/projects.ts` |
-| Skills roadmap | `src/content/skillsRoadmap.ts` |
-| Services copy | `src/content/services.ts` |
+| Skills | `src/content/skills.ts` |
+| Work process | `src/content/process.ts` |
 | Learning topics | `src/content/learning.ts` |
 | Interests | `src/content/interests.ts` |
 | Colors, fonts and sizes | `src/app/globals.css` |
-| Loader, glyphs and time limits | `src/components/motion/loader/`, `src/content/loader.ts`, `src/lib/pageLoading.ts` |
-| Neon mouse trail | `src/components/motion/NeonDoodle.tsx`, `doodleTrail.ts` |
+| Loader and its time limits | `src/components/motion/SiteLoader.tsx`, `src/lib/pageLoading.ts` |
+| Mouse trail | `src/components/motion/NeonDoodle.tsx`, `doodleTrail.ts` |
 | Pictures | `public/images/` |
 
 ### Add the resume
@@ -49,11 +49,11 @@ Before the first browser test, run `npx playwright install chromium --only-shell
 | About | Introduction and short facts | [README](src/features/about/docs/README.md) |
 | Experience | Work and education timeline | [README](src/features/experience/docs/README.md) |
 | Projects | Project showcase and one page per project | [README](src/features/projects/docs/README.md) |
-| Skills | Backend roadmap tree with project badges | [README](src/features/skills/docs/README.md) |
-| Services | Client offerings (six services, bento grid) | [README](src/features/services/docs/README.md) |
+| Skills | Six groups of skills and a wheel that shows them | [README](src/features/skills/docs/README.md) |
+| Process | The eight steps from idea to running system | [README](src/features/process/docs/README.md) |
 | Learning | Topics being learned or explored | [README](src/features/learning/docs/README.md) |
 | Interests | The "Beyond code" section | [README](src/features/interests/docs/README.md) |
-| Contact | `/contact` form, teaser on home, profiles | [README](src/features/contact/docs/README.md) |
+| Contact | Email, GitHub, LinkedIn and the resume when there is one | [README](src/features/contact/docs/README.md) |
 
 ## Documentation
 

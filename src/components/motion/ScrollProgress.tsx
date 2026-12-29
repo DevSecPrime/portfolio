@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, MOTION_ALLOWED, useGSAP } from "@/lib/motion";
 
-/** A thin neon line under the header that shows how far down the page the visitor is. */
+/** A thin line at the top of the screen that shows how far down the page the visitor is. */
 export function ScrollProgress() {
   const line = useRef<HTMLSpanElement>(null);
 
@@ -21,7 +21,7 @@ export function ScrollProgress() {
     <span
       ref={line}
       aria-hidden="true"
-      className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-linear-to-r from-water via-energy to-flame"
+      className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-vermilion"
     />
   );
 }

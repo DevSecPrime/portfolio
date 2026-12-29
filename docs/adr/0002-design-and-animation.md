@@ -30,6 +30,14 @@ The site should feel like a premium, anime-inspired experience and still load fa
 - Drawings are original SVG code, so they stay sharp and can be animated line by line.
 - No new packages.
 
+### Changed again on 2026-12-29: Japanese redesign
+
+- Replaces the neon look, the WebGL smoke, the kanji loader and the loader between sections. See
+  [spec 0002](../specs/0002-japanese-redesign.md).
+- **Fonts:** Shippori Mincho B1 for display and Japanese labels replaces Dela Gothic One.
+- Endless movement (petals, requests on the system map, water) is plain CSS and only runs on screen.
+- Still no new packages, and no WebGL.
+
 ## Alternatives
 
 - Three.js and React Three Fiber: a large download for flat, drawn artwork. Can be reconsidered.

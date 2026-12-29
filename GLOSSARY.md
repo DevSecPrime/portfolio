@@ -7,12 +7,13 @@ Terms used in this project and their exact meaning. Add a term when it enters th
 | Term | Meaning |
 |---|---|
 | Section | One part of the home page, with its own heading and address, such as `/#about` |
-| Energy line | The colored line that runs through the page: blue for water, orange for flame, purple for energy |
-| Mark | The large, faint Japanese character behind a section. Decoration only |
-| Loader | The full-screen kanji cover with a color fill. It runs on the first visit and when moving to another section or project page |
-| Neon doodle | The glowing trail that follows the mouse |
-| Ribbons | The two crossed bands of technology names between Experience and Projects |
-| Project scene | The full-width panel that opens for each project on the home page |
+| Opening | The first screen, with the large word, the red sun and the portrait. Its address is `/#hero` |
+| Loader | The full-screen cover on the first visit: a brush circle that is painted as files arrive |
+| Enso | The brush circle, a sign from Japanese calligraphy. Used in the loader and in Process |
+| Wheel | The family crest beside the skills. One petal for each group |
+| System map | The drawing of a project: people, backend, data and services |
+| Folding screen | The five painted panels in "Beyond code" (byobu) |
+| Mouse trail (doodle) | The drawn lines that follow the mouse |
 
 ## Process terms
 

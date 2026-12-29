@@ -1,104 +1,100 @@
 import Image from "next/image";
+import { PlayInView } from "@/components/motion/PlayInView";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { Container } from "@/components/ui/Container";
-import { FocusLines } from "./FocusLines";
 import { HeroScene } from "./HeroScene";
-import { NeonRing } from "./NeonRing";
-import { Smoke } from "./Smoke";
+import { HeroWord } from "./HeroWord";
+import { Petals } from "./Petals";
+import { ScrollHint } from "./ScrollHint";
 
 type HeroProps = {
   name: string;
-  jobTitle: string;
   headline: string;
-  /** The words of the headline to draw as a neon outline */
-  headlineGlow: string;
   intro: string;
+  word: { english: string; japanese: string };
+  facts: { label: string; value: string }[];
 };
 
-export function Hero({ name, jobTitle, headline, headlineGlow, intro }: HeroProps) {
-  const [beforeGlow, afterGlow] = headline.split(headlineGlow);
-
+/**
+ * The opening: a red sun, one oversized word, and the portrait in front of both. The entrance runs from back to
+ * front: sun, petals, portrait, type, and then the details.
+ */
+export function Hero({ name, headline, intro, word, facts }: HeroProps) {
   return (
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-ink smoke-still lg:min-h-[calc(100svh-4rem)]"
+      className="[container-type:size] relative h-svh min-h-[42rem] overflow-clip bg-ink max-[374px]:min-h-[47rem] lg:min-h-[40rem]"
     >
-      <Smoke />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 enter-smoke bg-[radial-gradient(70%_60%_at_60%_60%,#6d7f96,#0b0c10)] opacity-0"
+      <HeroScene
+        backdrop={
+          <div className="absolute inset-0 bg-[radial-gradient(75%_55%_at_50%_100%,var(--color-navy),transparent)]" />
+        }
+        sun={
+          <div
+            className="absolute top-[31%] left-1/2 size-[min(92vw,46cqh)] -translate-1/2 enter-sun rounded-full bg-[radial-gradient(circle_at_50%_25%,#f0563c,#d83a21)] lg:top-[53%] lg:size-[min(46vw,74cqh)]"
+            style={{ "--delay": "0.05s" }}
+          />
+        }
+        word={<HeroWord {...word} />}
+        figure={
+          <div className="absolute bottom-[27%] left-1/2 aspect-[1100/1414] h-[47cqh] -translate-x-1/2 lg:bottom-0 lg:h-[80cqh]">
+            <Image
+              src="/images/aryan-hero.webp"
+              alt={`Anime-style portrait of ${name}, standing with arms crossed`}
+              fill
+              preload
+              sizes="(min-width: 1024px) 63svh, 37svh"
+              className="enter-figure object-contain object-bottom"
+              style={{ "--delay": "0.35s" }}
+            />
+          </div>
+        }
       />
-      <HeroScene>
-        <FocusLines />
-        <Container className="grid items-end lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12">
-          <div className="relative z-10 pt-12 sm:pt-16 lg:col-span-7 lg:self-center lg:pt-10 lg:pb-24">
-            <h1 id="hero-title">
-              <span className="block enter-rise text-lg font-bold sm:text-xl">
-                {name}
-                <span className="font-normal text-muted">, {jobTitle}</span>
-              </span>
-              <span className="mt-5 block enter-rise font-display text-hero [animation-delay:0.1s]">
-                {beforeGlow}
-                <span data-accent="flame" className="text-flame text-outline neon-text">
-                  {headlineGlow}
-                </span>
-                {afterGlow}
-              </span>
-            </h1>
-            <p className="mt-6 max-w-[34rem] enter-rise text-lg text-pretty [animation-delay:0.2s] lg:max-w-[27rem] xl:max-w-[31rem]">
-              {intro}
-            </p>
-            <div className="mt-8 flex enter-rise flex-wrap items-center gap-3 [animation-delay:0.3s]">
-              <ButtonLink href="/#projects">See my work</ButtonLink>
-              <ButtonLink href="/contact" variant="outline">
-                Contact me
-              </ButtonLink>
-            </div>
-          </div>
 
-          <div className="relative mx-auto mt-10 h-[27rem] w-full max-w-[26rem] sm:h-[34rem] sm:max-w-[32rem] lg:col-span-5 lg:mt-0 lg:h-[min(46rem,calc(100svh-6rem),58vw)] lg:max-w-none">
-            <div
-              data-depth="sun"
-              className="absolute bottom-[12%] left-1/2 aspect-square h-[78%] -translate-x-1/2"
-            >
-              <div className="size-full enter-sun rounded-full bg-paper" />
-            </div>
-            <div
-              data-depth="ring"
-              data-accent="flame"
-              className="absolute bottom-[1%] left-1/2 aspect-square h-full -translate-x-1/2"
-            >
-              <NeonRing />
-            </div>
-            <svg
-              data-depth="strike"
-              data-accent="flame"
-              aria-hidden="true"
-              viewBox="0 0 400 800"
-              preserveAspectRatio="none"
-              className="absolute inset-y-0 -left-[18%] h-full w-[136%] enter-strike neon-art"
-            >
-              <path
-                d="M392 0L286 196L322 214L196 402L238 424L96 640L132 660L8 800L104 654L66 634L204 432L160 408L288 224L250 204Z"
-                className="fill-flame"
-              />
-            </svg>
-            <div data-depth="figure" className="absolute inset-0">
-              <Image
-                src="/images/aryan-crossed-arms.webp"
-                alt={`Anime-style drawing of ${name} with crossed arms, wearing glasses and a black overshirt`}
-                width={1000}
-                height={1678}
-                preload
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 36vw, (min-width: 640px) 28rem, 22rem"
-                className="absolute top-0 left-1/2 h-[118%] w-auto max-w-none -translate-x-1/2 enter-figure"
-              />
-            </div>
+      <PlayInView className="pointer-events-none absolute inset-0 overflow-clip">
+        <Petals />
+      </PlayInView>
+
+      {/* Lets the portrait sink into the dark, so the text in front of it stays readable. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-linear-to-t from-ink from-55% to-transparent lg:h-[34%] lg:from-0%" />
+
+      <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1440px] flex-col gap-6 px-5 pb-8 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:pb-12">
+        <div className="lg:max-w-[23rem] xl:max-w-[25rem]">
+          <h1
+            id="hero-title"
+            className="enter-rise font-display text-[clamp(1.75rem,1.2rem+1.9vw,2.875rem)] leading-[1.08]"
+            style={{ "--delay": "0.95s" }}
+          >
+            {headline}
+          </h1>
+          <p
+            className="mt-4 enter-rise leading-relaxed text-paper/85 max-sm:text-[0.9375rem]"
+            style={{ "--delay": "1.05s" }}
+          >
+            {intro}
+          </p>
+          <div className="mt-6 flex enter-rise flex-wrap gap-3" style={{ "--delay": "1.15s" }}>
+            <ButtonLink href="/#projects">See my work</ButtonLink>
+            <ButtonLink href="/#contact" variant="outline">
+              Contact me
+            </ButtonLink>
           </div>
-        </Container>
-      </HeroScene>
+        </div>
+
+        <dl
+          className="hidden w-[15rem] enter-rise lg:block xl:w-[17rem]"
+          style={{ "--delay": "1.15s" }}
+        >
+          {facts.map(({ label, value }) => (
+            <div key={label} className="border-t border-paper/20 py-3.5">
+              <dt className="text-sm text-muted">{label}</dt>
+              <dd className="mt-0.5 font-bold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <ScrollHint />
     </section>
   );
 }

@@ -1,5 +1,7 @@
 # Skills roadmap section
 
+> **Replaced** on 2026-12-29 by [spec 0002](0002-japanese-redesign.md). Kept for history.
+
 **Track:** Standard.
 
 ## Goal

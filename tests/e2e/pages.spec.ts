@@ -1,24 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { sectionHeadings, site } from "../../src/content/site";
 import { countDoodlePixels, scrollThrough } from "./helpers";
 
 const pages = [
   { path: "/", heading: "I build the part of the app you never see." },
-  { path: "/contact", heading: "Have a system to build? Let's talk." },
   { path: "/projects/drive2deliver", heading: "Drive2Deliver" },
   { path: "/projects/simo", heading: "SIMO" },
 ];
 
-const sections = [
-  "About me",
-  "Experience",
-  "Projects",
-  "Skills",
-  "Services",
-  "Still learning",
-  // "Beyond code", // section commented out on home page
-  "Have a system to build?",
-];
+const sections = Object.values(sectionHeadings).map(({ title }) => title);
 
 for (const { path, heading } of pages) {
   test(`${path} loads without errors and has no accessibility problems`, async ({ page }) => {
@@ -94,7 +85,9 @@ test("the menu goes to a section, marks it, and works from a project page", asyn
     .click();
 
   await expect(page).toHaveURL("/#skills");
-  await expect(page.getByRole("heading", { level: 2, name: "Skills" })).toBeInViewport();
+  await expect(
+    page.getByRole("heading", { level: 2, name: sectionHeadings.skills.title }),
+  ).toBeInViewport();
   await expect(page.getByRole("link", { name: "Skills", exact: true })).toHaveAttribute(
     "aria-current",
     "location",
@@ -110,38 +103,45 @@ test("a project opens from the home page and links to the other one", async ({ p
   await expect(page.getByRole("heading", { level: 1, name: "SIMO" })).toBeInViewport();
 
   await page.getByRole("link", { name: "All projects" }).click();
-  await expect(page.getByRole("heading", { level: 2, name: "Projects" })).toBeInViewport();
+  await expect(
+    page.getByRole("heading", { level: 2, name: sectionHeadings.projects.title }),
+  ).toBeInViewport();
 });
 
-test("choosing a project highlights its skills in the roadmap with the keyboard", async ({
-  page,
-}) => {
+test("choosing a project highlights its skills with the keyboard", async ({ page }) => {
   await page.goto("/#skills");
   const button = page.getByRole("button", { name: "Used in SIMO" });
   await button.focus();
   await page.keyboard.press("Enter");
 
   await expect(button).toHaveAttribute("aria-pressed", "true");
-  await expect(
-    page
-      .locator("#skills")
-      .getByRole("button", { name: /NestJS/i })
-      .first(),
-  ).toBeVisible();
-  await page
-    .getByRole("button", { name: /NestJS/i })
-    .first()
-    .click();
-  await expect(page.getByText(/used in SIMO/i)).toBeVisible();
+  const list = page.locator("#skills li li");
+  await expect(list.filter({ hasText: /^MySQL$/ })).not.toHaveAttribute("data-dimmed");
+  await expect(list.filter({ hasText: /^MongoDB$/ })).toHaveAttribute("data-dimmed");
 });
 
-test("the contact page shows the form without profile links", async ({ page }) => {
-  await page.goto("/contact");
+test("the large word in the opening changes script", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Show the large word in Japanese" }).click();
+  await expect(page.locator("#hero")).toContainText("バックエンド");
+});
 
-  await expect(page.getByRole("button", { name: "Submit message" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /GitHub/i })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /LinkedIn/i })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /ranaaryan620@gmail.com/i })).toHaveCount(0);
+test("the contact section leads to email, GitHub and LinkedIn", async ({ page }) => {
+  await page.goto("/#contact");
+  const contact = page.locator("#contact");
+
+  await expect(contact.getByRole("link", { name: site.email })).toHaveAttribute(
+    "href",
+    `mailto:${site.email}`,
+  );
+  await expect(contact.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    site.githubUrl,
+  );
+  await expect(contact.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+    "href",
+    site.linkedinUrl,
+  );
 });
 
 test.describe("on a phone", () => {
@@ -163,7 +163,7 @@ test.describe("on a phone", () => {
     await open.click();
     await menu.getByRole("link", { name: "Contact" }).click();
     await expect(menu).toBeHidden();
-    await expect(page).toHaveURL("/contact");
+    await expect(page).toHaveURL("/#contact");
   });
 });
 
@@ -176,11 +176,11 @@ test.describe("with reduced motion", () => {
 
     const running = await page.evaluate(() => document.getAnimations().length);
     expect(running).toBe(0);
-    // GSAP writes inline styles while it animates, and the smoke canvas stays transparent.
+    // GSAP writes inline styles while it animates.
     await expect(page.locator("main [style*='transform'], main [style*='clip-path']")).toHaveCount(
       0,
     );
-    await expect(page.locator("#main canvas")).toHaveCSS("opacity", "0");
+    await expect(page.locator("#hero .petal").first()).toBeHidden();
     await page.mouse.move(200, 200);
     await page.mouse.move(600, 400, { steps: 10 });
     expect(await countDoodlePixels(page)).toBe(0);

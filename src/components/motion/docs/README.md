@@ -1,26 +1,16 @@
 # Motion components
 
-Shared animation and loading behaviour for the site.
-
-## Loader
-
-| File | Purpose |
-|---|---|
-| [`loader/SiteLoader.tsx`](../loader/SiteLoader.tsx) | Initial cover and shared overlay |
-| [`loader/NavigationLoader.tsx`](../loader/NavigationLoader.tsx) | Loader when the pathname changes |
-| [`loader/loaderController.ts`](../loader/loaderController.ts) | One active transition at a time |
-| [`loader/LoaderOverlay.tsx`](../loader/LoaderOverlay.tsx) | Japanese kanji fill UI |
-| [`loader/parseSiteLink.ts`](../loader/parseSiteLink.ts) | Which links start a loader |
-| [`../../lib/pageLoading.ts`](../../lib/pageLoading.ts) | Real progress for fonts and images |
-| [`../../content/loader.ts`](../../content/loader.ts) | Glyph per destination |
-
-Glyphs and timeouts are listed in the root [README](../../../../README.md). The [neon doodle](../NeonDoodle.tsx) is separate and unchanged.
-
-## Other
+Shared animation and loading behaviour for the site. The rules are in
+[docs/architecture.md](../../../../docs/architecture.md#animation).
 
 | File | Purpose |
 |---|---|
-| [`SmoothScroll.tsx`](../SmoothScroll.tsx) | Lenis, section links, navigation loader on hash links |
-| [`Reveal.tsx`](../Reveal.tsx) | Scroll-triggered reveals |
-| [`ScrollProgress.tsx`](../ScrollProgress.tsx) | Progress line under the header |
-| [`NeonDoodle.tsx`](../NeonDoodle.tsx) | Mouse trail |
+| [`SiteLoader.tsx`](../SiteLoader.tsx) | The brush circle on the first visit. Its waiting rules are in `src/lib/pageLoading.ts`, its styles in `globals.css` |
+| [`SmoothScroll.tsx`](../SmoothScroll.tsx) | Smooth wheel, and the way to a section after a click |
+| [`sectionLink.ts`](../sectionLink.ts) | Decides which clicks lead to a section of the current page |
+| [`Reveal.tsx`](../Reveal.tsx) | Brings content in when it is scrolled into view |
+| [`PlayInView.tsx`](../PlayInView.tsx) | Runs endless CSS animations only while they are on screen |
+| [`ScrollProgress.tsx`](../ScrollProgress.tsx) | The progress line at the top of the screen |
+| [`NeonDoodle.tsx`](../NeonDoodle.tsx), [`doodleTrail.ts`](../doodleTrail.ts) | The mouse trail |
+
+The brush circle itself is [`src/components/art/Enso.tsx`](../../art/Enso.tsx).

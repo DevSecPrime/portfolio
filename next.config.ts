@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   poweredByHeader: false,
+  // The contact page became the last section of the home page.
+  redirects: () => [{ source: "/contact", destination: "/#contact", permanent: false }],
   turbopack: {
     rules: {
       "*.css": {

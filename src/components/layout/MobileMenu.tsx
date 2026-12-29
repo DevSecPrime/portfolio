@@ -2,21 +2,19 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { navHref, navigation } from "@/content/site";
+import { navigation, sectionHeadings } from "@/content/site";
 
-const buttonStyle = "inline-flex min-h-11 items-center px-3 font-bold";
-
-/** Full-screen menu for phones. The browser's own dialog keeps focus inside and closes on Escape. */
-export function MobileMenu() {
+/** Full-screen menu for small screens. The browser's own dialog keeps focus inside and closes on Escape. */
+export function MobileMenu({ className }: { className: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current?.close();
 
   return (
-    <div className="-mr-3 md:hidden">
+    <div className="justify-self-end lg:hidden">
       <button
         type="button"
         aria-haspopup="dialog"
-        className={buttonStyle}
+        className={`${className} px-5 font-bold`}
         onClick={() => dialog.current?.showModal()}
       >
         Menu
@@ -24,29 +22,33 @@ export function MobileMenu() {
       <dialog
         ref={dialog}
         aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-ink p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-paper"
+        className="pointer-events-auto m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-ink px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-paper"
       >
         <div className="flex justify-end">
-          <button type="button" className={buttonStyle} onClick={close}>
+          <button
+            type="button"
+            className="inline-flex min-h-12 items-center rounded-full bg-paper px-5 font-bold text-ink"
+            onClick={close}
+          >
             Close
           </button>
         </div>
         <nav aria-label="Main">
-          <ul className="mt-6 grid gap-2">
-            {navigation.map((item) => {
-              const key = "href" in item ? item.href : item.sectionId;
-              return (
-                <li key={key}>
-                  <Link
-                    href={navHref(item)}
-                    onClick={close}
-                    className="flex min-h-16 items-center border-b border-ink-line font-display text-3xl"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="mt-6">
+            {navigation.map(({ label, sectionId }) => (
+              <li key={sectionId}>
+                <Link
+                  href={`/#${sectionId}`}
+                  onClick={close}
+                  className="flex min-h-[4.25rem] items-center justify-between border-b border-ink-line font-display text-4xl"
+                >
+                  {label}
+                  <span lang="ja" aria-hidden="true" className="font-japanese text-lg text-muted">
+                    {sectionHeadings[sectionId].japanese}
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </dialog>

@@ -1,18 +1,27 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, MOTION_DESKTOP, MOTION_MOUSE, useGSAP } from "@/lib/motion";
+import { gsap, MOTION_ALLOWED, MOTION_DESKTOP, useGSAP } from "@/lib/motion";
 
-/** How far each layer follows the mouse, in pixels. Far layers move against it, near ones with it. */
-const POINTER_REACH = { sun: -14, ring: -26, strike: 10, figure: 20 };
+type HeroSceneProps = {
+  backdrop: ReactNode;
+  sun: ReactNode;
+  word: ReactNode;
+  figure: ReactNode;
+};
 
-/** Gives the opening depth: its layers move at different speeds while scrolling and shift with the mouse. */
-export function HeroScene({ children }: { children: ReactNode }) {
+/** Gives the layers of the opening depth: they part when the page scrolls, and follow the mouse a little. */
+export function HeroScene({ backdrop, sun, word, figure }: HeroSceneProps) {
   const root = useRef<HTMLDivElement>(null);
+  const sunLayer = useRef<HTMLDivElement>(null);
+  const wordLayer = useRef<HTMLDivElement>(null);
+  const figureLayer = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      gsap.matchMedia().add(MOTION_DESKTOP, () => {
+      const media = gsap.matchMedia();
+
+      media.add(MOTION_ALLOWED, () => {
         gsap
           .timeline({
             defaults: { ease: "none" },
@@ -20,34 +29,54 @@ export function HeroScene({ children }: { children: ReactNode }) {
               trigger: root.current,
               start: "top top",
               end: "bottom top",
-              scrub: 0.4,
+              scrub: true,
             },
           })
-          .to("[data-depth=sun]", { yPercent: 28 }, 0)
-          .to("[data-depth=ring]", { yPercent: 18 }, 0)
-          .to("[data-ring]", { rotation: 80, svgOrigin: "200 200" }, 0)
-          .to("[data-depth=strike]", { yPercent: 12 }, 0)
-          .to("[data-depth=figure]", { yPercent: 5 }, 0);
+          .to(sunLayer.current, { yPercent: 26 }, 0)
+          .to(wordLayer.current, { yPercent: -14 }, 0)
+          .to(figureLayer.current, { yPercent: 8 }, 0);
       });
 
-      gsap.matchMedia().add(MOTION_MOUSE, () => {
-        const layers = Object.entries(POINTER_REACH).map(([name, reach]) => ({
-          reach,
-          moveX: gsap.quickTo(`[data-depth=${name}]`, "x", { duration: 0.9, ease: "power3" }),
-        }));
+      media.add(`${MOTION_DESKTOP} and (hover: hover)`, () => {
+        const section = root.current!;
+        const layers = [
+          {
+            move: gsap.quickTo(sunLayer.current, "x", { duration: 1.1, ease: "power3" }),
+            depth: 14,
+          },
+          {
+            move: gsap.quickTo(wordLayer.current, "x", { duration: 0.9, ease: "power3" }),
+            depth: 26,
+          },
+          {
+            move: gsap.quickTo(figureLayer.current, "x", { duration: 0.8, ease: "power3" }),
+            depth: -10,
+          },
+        ];
         const onMove = (event: PointerEvent) => {
-          const fromCenter = event.clientX / window.innerWidth - 0.5;
-          layers.forEach(({ reach, moveX }) => {
-            moveX(fromCenter * reach);
-          });
+          const offset = event.clientX / window.innerWidth - 0.5;
+          layers.forEach(({ move, depth }) => void move(offset * depth * 2));
         };
-        const element = root.current;
-        element?.addEventListener("pointermove", onMove, { passive: true });
-        return () => element?.removeEventListener("pointermove", onMove);
+        const parent = section.parentElement!;
+        parent.addEventListener("pointermove", onMove, { passive: true });
+        return () => parent.removeEventListener("pointermove", onMove);
       });
     },
     { scope: root },
   );
 
-  return <div ref={root}>{children}</div>;
+  return (
+    <div ref={root} className="absolute inset-0">
+      {backdrop}
+      <div ref={sunLayer} className="absolute inset-0">
+        {sun}
+      </div>
+      <div ref={wordLayer} className="absolute inset-0">
+        {word}
+      </div>
+      <div ref={figureLayer} className="pointer-events-none absolute inset-0">
+        {figure}
+      </div>
+    </div>
+  );
 }

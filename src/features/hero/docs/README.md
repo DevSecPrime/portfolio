@@ -1,22 +1,21 @@
 # Hero module
 
-The opening of the home page: name, headline, intro, links and the anime picture.
+The opening of the home page: a red sun, one oversized word, the portrait, the headline and short facts.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `index.ts` | What other code may import from this module |
-| `components/Hero.tsx` | Text, picture and layout. Its entrance is plain CSS, so it starts with the first paint |
-| `components/HeroScene.tsx` | Depth: layers marked `data-depth` move with scrolling and with the mouse |
-| `components/NeonRing.tsx` | The ring around the sun. It turns only while scrolling, because constant movement costs power. Decoration only |
-| `components/FocusLines.tsx` | Manga focus lines behind the figure. Decoration only |
-| `components/Smoke.tsx` | Starts, pauses and stops the moving smoke. Large screens only |
-| `smokeRenderer.ts` | Draws the smoke with WebGL. Returns null when the browser cannot, and the still smoke stays |
+| `components/Hero.tsx` | Layout and order of the entrance, which is plain CSS and runs from back to front |
+| `components/HeroScene.tsx` | Depth: the layers move with scrolling and a little with the mouse |
+| `components/HeroWord.tsx` | The large word, and the button that changes its script |
+| `components/Petals.tsx` | The falling petals. Decoration only |
+| `components/ScrollHint.tsx` | The thread that leads down to About. Large screens only |
 
 ## Content
 
-Edit `src/content/site.ts`. `headlineGlow` is the part of `headline` drawn in neon, and must appear in it. The picture is `public/images/aryan-crossed-arms.webp`.
+Edit `site`, `heroWord` and `heroFacts` in `src/content/site.ts`. The picture is `public/images/aryan-hero.webp`. Sizes use the height of the section (`cqh`), so the layout also fits low screens. A new Japanese word needs its characters in `src/app/fonts/`.
 
 ## Tests
 

@@ -1,10 +1,98 @@
 import type { SkillGroup } from "@/features/skills";
-import { skillsRoadmapLevels } from "./skillsRoadmap";
 
-/** Flat groups derived from the roadmap (content tests and project cross-checks). */
-export const skillGroups: SkillGroup[] = skillsRoadmapLevels.map(({ title, branches }) => ({
-  title,
-  skills: [...branches.flatMap(({ skills }) => skills)],
-}));
-
-export { allRoadmapSkillNames, skillsRoadmapIntro, skillsRoadmapLevels } from "./skillsRoadmap";
+/** `isLearning` marks a tool the owner is still learning. It must also be listed in `learning.ts`. */
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "backend",
+    title: "Backend",
+    summary: "The services behind the screen: requests, live updates and scheduled work.",
+    skills: [
+      { name: "Node.js" },
+      { name: "NestJS" },
+      { name: "Express.js" },
+      { name: "TypeScript" },
+      { name: "JavaScript" },
+      { name: "REST APIs" },
+      { name: "WebSockets" },
+      { name: "Socket.IO" },
+      { name: "Cron jobs" },
+    ],
+  },
+  {
+    id: "databases",
+    title: "Databases",
+    summary: "Where the truth lives, in SQL and in documents.",
+    skills: [
+      { name: "PostgreSQL" },
+      { name: "MySQL" },
+      { name: "MongoDB" },
+      { name: "TypeORM" },
+      { name: "Redis", isLearning: true },
+    ],
+  },
+  {
+    id: "architecture",
+    title: "Architecture",
+    summary: "The decisions that keep a system clear and quick as it grows.",
+    skills: [
+      { name: "API architecture" },
+      { name: "Database design" },
+      { name: "Query optimization" },
+      { name: "Indexing" },
+      { name: "Authentication and authorization" },
+      { name: "Scalable backend systems" },
+      { name: "Real-time applications" },
+    ],
+  },
+  {
+    id: "integrations",
+    title: "Access and integrations",
+    summary: "Letting the right people in, and connecting the services they need.",
+    skills: [
+      { name: "JWT" },
+      { name: "Passport.js" },
+      { name: "OAuth" },
+      { name: "Role-based access" },
+      { name: "Google login" },
+      { name: "Apple login" },
+      { name: "OTP" },
+      { name: "Stripe" },
+      { name: "Razorpay" },
+      { name: "Agora SDK" },
+      { name: "Push notifications" },
+      { name: "In-app purchases" },
+    ],
+  },
+  {
+    id: "devops",
+    title: "DevOps and cloud",
+    summary: "Putting it on a server and keeping it running.",
+    skills: [
+      { name: "Linux" },
+      { name: "Nginx" },
+      { name: "PM2" },
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "GitLab" },
+      { name: "Docker", isLearning: true },
+      { name: "AWS", isLearning: true },
+      { name: "CI/CD", isLearning: true },
+    ],
+  },
+  {
+    id: "ai-tools",
+    title: "AI and daily tools",
+    summary: "Assistants that speed up the work, and the tools open on my screen every day.",
+    skills: [
+      { name: "ChatGPT" },
+      { name: "Claude Code" },
+      { name: "Cursor" },
+      { name: "GitHub Copilot" },
+      { name: "Gemini" },
+      { name: "Antigravity" },
+      { name: "VS Code" },
+      { name: "Swagger" },
+      { name: "Postman" },
+    ],
+  },
+];

@@ -1,53 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0c10;
-  --color-ink-raised: #15171d;
-  --color-ink-line: #32353f;
-  --color-paper: #ede8dc;
-  --color-paper-line: #bfb8a6;
-  --color-muted: #aaa69b;
-  --color-muted-on-paper: #4c4942;
-  --color-water: #38c6f4;
-  --color-water-deep: #1c5a78;
-  --color-flame: #ff6b35;
-  --color-energy: #a685ff;
+  --color-ink: #0c0b0d;
+  --color-ink-raised: #151317;
+  --color-ink-line: #2f2a31;
+  --color-paper: #f1e9da;
+  --color-paper-line: #cdc1ab;
+  --color-muted: #a89f93;
+  --color-muted-on-paper: #5a5148;
+  --color-vermilion: #ea4a30;
+  /* Vermilion for small text on paper, where the bright one is too light to read. */
+  --color-vermilion-deep: #ae2a15;
+  --color-navy: #12162a;
+  --color-indigo: #2a3560;
+  --color-violet: #8f7bff;
 
-  --font-display: var(--font-dela), "Hiragino Sans", "Arial Black", sans-serif;
+  --font-display: var(--font-shippori), "Hiragino Mincho ProN", Georgia, serif;
   --font-body: var(--font-zen), system-ui, sans-serif;
-  --font-marks: var(--font-dela-marks), serif;
+  --font-japanese: var(--font-shippori-japanese), "Hiragino Mincho ProN", serif;
 
-  --text-title: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
-  --text-title--line-height: 1.04;
-  --text-hero: clamp(2.375rem, 1.2rem + 4.4vw, 5.25rem);
-  --text-hero--line-height: 1.02;
+  --text-title: clamp(2.5rem, 1.5rem + 4.2vw, 5.75rem);
+  --text-title--line-height: 1.02;
+  --text-heading: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-heading--line-height: 1.15;
 
-  --ease-strike: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Large screens that are also tall enough to hold one whole project. */
-@custom-variant tall-desktop (@media (min-width: 1024px) and (min-height: 720px));
-
-@theme inline {
-  --color-accent: var(--accent);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* One accent color per section. Anything inside can use the "accent" color. */
-:root {
-  --accent: var(--color-paper);
-}
-[data-accent="water"] {
-  --accent: var(--color-water);
-}
-[data-accent="water-deep"] {
-  --accent: var(--color-water-deep);
-}
-[data-accent="flame"] {
-  --accent: var(--color-flame);
-}
-[data-accent="energy"] {
-  --accent: var(--color-energy);
-}
+/* Large screens that are also tall enough to hold one whole project card. */
+@custom-variant tall-desktop (@media (min-width: 1024px) and (min-height: 760px));
 
 @layer base {
   html {
@@ -55,7 +36,6 @@
     color: var(--color-paper);
     font-family: var(--font-body);
     font-size: 100%;
-    scroll-padding-top: 4rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -84,7 +64,7 @@
   }
 
   ::selection {
-    background: var(--color-flame);
+    background: var(--color-vermilion);
     color: var(--color-ink);
   }
 
@@ -105,177 +85,88 @@
   }
 }
 
-/* Still smoke. It is always there, so the opening looks finished without the animated effect. */
-@utility smoke-still {
-  background-image:
-    radial-gradient(60% 45% at 15% 95%, rgb(56 198 244 / 0.16), transparent 70%),
-    radial-gradient(50% 40% at 60% 100%, rgb(166 133 255 / 0.18), transparent 70%),
-    radial-gradient(45% 35% at 90% 15%, rgb(237 232 220 / 0.08), transparent 70%);
+/* Seigaiha: overlapping waves, a traditional pattern for calm and steady work. */
+@utility pattern-waves {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' fill='none' stroke='%23f1e9da' stroke-width='1.2'%3E%3Cg id='a'%3E%3Ccircle cx='28' cy='28' r='27'/%3E%3Ccircle cx='28' cy='28' r='19'/%3E%3Ccircle cx='28' cy='28' r='11'/%3E%3C/g%3E%3Cg fill='none'%3E%3Cpath d='M0 14a14 14 0 0 1 14 14M0 1a27 27 0 0 1 1 0M56 14a14 14 0 0 0-14 14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 28px;
 }
 
-/* Neon: a bright core with a soft halo in the section's accent color. */
-@utility neon-text {
-  text-shadow:
-    0 0 0.12em color-mix(in srgb, var(--accent) 70%, transparent),
-    0 0 0.5em color-mix(in srgb, var(--accent) 45%, transparent);
-}
-@utility neon-box {
-  box-shadow:
-    0 0 0.75rem color-mix(in srgb, var(--accent) 55%, transparent),
-    inset 0 0 0.75rem color-mix(in srgb, var(--accent) 20%, transparent);
-}
-@utility neon-art {
-  filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--accent) 75%, transparent));
+/* Fine fibres, like handmade paper. */
+@utility paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
 }
 
-/* Letters drawn only as a line, in the current text color. */
-@utility text-outline {
-  -webkit-text-stroke: 0.03em currentColor;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Dots like the shading in printed manga. */
-@utility halftone {
-  background-image: radial-gradient(currentColor 22%, transparent 24%);
-  background-size: 9px 9px;
+@utility text-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
 }
 
 /*
- * Kanji loader. Initial load: html[data-loading]. Navigation: html[data-nav-transition].
+ * The brush circle (enso). `--drawn` runs from 0 to 1 and says how much of the stroke is visible.
+ * Without a value it is complete.
  */
-.preloader {
+.enso-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--drawn, 1));
+}
+
+/*
+ * The loader is part of the HTML but only shows while html[data-loading] is set, which happens before the first
+ * paint and only on the first visit to a page. Without JavaScript it never shows.
+ */
+.loader {
+  display: none;
+}
+[data-loading] .loader {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
   place-items: center;
-  pointer-events: auto;
-}
-
-.preloader-backdrop {
-  position: absolute;
-  inset: 0;
   background: var(--color-ink);
 }
-
-.preloader-kanji-content {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(22rem, 78vw);
-  aspect-ratio: 1;
+[data-loading="leaving"] .loader {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+}
+[data-loading="leaving"] .loader-mark {
+  transform: scale(1.7);
+  transition: transform 0.8s var(--ease-out-soft);
 }
 
-.preloader-kanji-glyph {
-  grid-area: 1 / 1;
-  font-family: var(--font-marks);
-  font-size: clamp(7rem, 28vw, 14rem);
-  line-height: 1;
-  color: var(--color-paper);
-}
-
-.preloader-kanji-fill {
-  background: linear-gradient(
-    165deg,
-    var(--color-water) 0%,
-    var(--color-energy) 45%,
-    var(--color-flame) 100%
-  );
-  background-size: 100% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: loader-gradient-flow 2.8s ease-in-out infinite;
-  clip-path: inset(calc(100% - var(--progress, 0) * 100%) 0 0 0);
-  filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--color-energy) 55%, transparent));
-}
-
-@keyframes loader-gradient-flow {
-  0%,
-  100% {
-    background-position: 0% 0%;
-  }
-  50% {
-    background-position: 0% 100%;
-  }
-}
-
-/* The page's own entrance waits until the initial loader opens. */
-[data-loading=""] main * {
+/* The page's own entrance waits until the loader opens. */
+[data-loading=""] :is(main, header) * {
   animation-play-state: paused;
 }
 
-[data-loading="leaving"] .preloader-kanji,
-[data-nav-transition="leaving"] .preloader-kanji {
-  pointer-events: none;
-}
-
-[data-loading="leaving"] .preloader-kanji-content,
-[data-nav-transition="leaving"] .preloader-kanji-content {
-  animation: loader-kanji-exit 0.9s cubic-bezier(0.7, 0, 0.15, 1) both;
-}
-
-[data-loading="leaving"] .preloader-backdrop,
-[data-nav-transition="leaving"] .preloader-backdrop {
-  animation: loader-backdrop-exit 0.9s ease-out both;
-}
-
-[data-nav-transition] {
-  overflow: clip;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .preloader-kanji-fill {
-    animation: none;
-  }
-}
-
-@keyframes loader-kanji-exit {
-  to {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes loader-backdrop-exit {
-  to {
-    opacity: 0;
-  }
-}
-
 /*
- * Opening and project-page entrances. They are plain CSS so they start with the first paint.
- * Each one only describes its starting point, so the finished state is the normal page.
+ * Entrances. They are plain CSS so they start with the first paint. Each one only describes its starting point,
+ * so the finished state is the normal page. `--delay` puts them in order.
  */
 @utility enter-rise {
   @media (prefers-reduced-motion: no-preference) {
-    animation: enter-rise 0.8s var(--ease-strike) both;
+    animation: enter-rise 0.9s var(--ease-out-soft) var(--delay, 0s) both;
   }
 }
 @utility enter-sun {
   @media (prefers-reduced-motion: no-preference) {
-    animation: enter-sun 1s var(--ease-strike) 0.35s both;
+    animation: enter-sun 1.2s var(--ease-out-soft) var(--delay, 0s) both;
   }
 }
 @utility enter-figure {
   @media (prefers-reduced-motion: no-preference) {
-    animation: enter-figure 1s var(--ease-strike) 0.5s both;
+    animation: enter-figure 1.1s var(--ease-out-soft) var(--delay, 0s) both;
   }
 }
-@utility enter-strike {
+@utility enter-letter {
   @media (prefers-reduced-motion: no-preference) {
-    animation: enter-strike 0.45s cubic-bezier(0.7, 0, 0.1, 1) 0.15s both;
+    animation: enter-letter 0.9s var(--ease-out-soft) var(--delay, 0s) both;
   }
 }
-@utility enter-smoke {
+@utility enter-fade {
   @media (prefers-reduced-motion: no-preference) {
-    animation: enter-smoke 1.6s ease-out both;
-  }
-}
-@utility enter-slash {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: enter-slash 0.9s cubic-bezier(0.7, 0, 0.1, 1) 0.15s both;
+    animation: enter-fade 0.8s ease-out var(--delay, 0s) both;
   }
 }
 
@@ -288,36 +179,94 @@
 @keyframes enter-sun {
   from {
     opacity: 0;
-    transform: scale(0.82);
+    transform: translateY(18%) scale(0.86);
   }
 }
 @keyframes enter-figure {
   from {
     opacity: 0;
-    transform: translateX(3rem);
+    transform: translateY(7%);
   }
 }
-@keyframes enter-strike {
+@keyframes enter-letter {
   from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
+    opacity: 0;
+    transform: translateY(35%);
   }
 }
-@keyframes enter-smoke {
+@keyframes enter-fade {
   from {
-    opacity: 1;
-  }
-  to {
     opacity: 0;
   }
 }
-@keyframes enter-slash {
+
+/* Moving details run only while their part of the page is on screen. See PlayInView. */
+@utility petal {
+  display: none;
+  @media (prefers-reduced-motion: no-preference) {
+    display: block;
+    animation: petal-fall var(--fall) linear var(--delay) infinite paused;
+    [data-playing="true"] & {
+      animation-play-state: running;
+    }
+  }
+}
+@keyframes petal-fall {
   from {
-    clip-path: inset(0 100% 0 0);
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
   }
   to {
-    clip-path: inset(0);
+    transform: translate3d(var(--drift), 108vh, 0) rotate(var(--spin));
+  }
+}
+
+@utility scroll-drop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: scroll-drop 2s cubic-bezier(0.6, 0, 0.3, 1) 4;
+  }
+}
+@keyframes scroll-drop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+@utility pulse-line {
+  display: none;
+  @media (prefers-reduced-motion: no-preference) {
+    display: block;
+    stroke-dasharray: 0.04 0.96;
+    animation: pulse-line 2.8s linear var(--delay, 0s) infinite paused;
+    [data-playing="true"] & {
+      animation-play-state: running;
+    }
+  }
+}
+@keyframes pulse-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility water-line {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: water-line var(--sway, 5s) ease-in-out infinite alternate paused;
+    [data-playing="true"] & {
+      animation-play-state: running;
+    }
+  }
+}
+@keyframes water-line {
+  from {
+    transform: translateX(-1.5%);
+  }
+  to {
+    transform: translateX(1.5%);
   }
 }

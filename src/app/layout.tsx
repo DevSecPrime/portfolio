@@ -3,17 +3,24 @@ import localFont from "next/font/local";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { NeonDoodle } from "@/components/motion/NeonDoodle";
-import { SiteLoader } from "@/components/motion/loader/SiteLoader";
+import { SiteLoader } from "@/components/motion/SiteLoader";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/env";
 import { LOADING_SCRIPT } from "@/lib/pageLoading";
 import "./globals.css";
 
-const dela = localFont({
-  src: "./fonts/dela-gothic-one-latin.woff2",
-  weight: "400",
-  variable: "--font-dela",
+const shippori = localFont({
+  src: "./fonts/shippori-mincho-b1-800-latin.woff2",
+  weight: "800",
+  variable: "--font-shippori",
+});
+
+// Holds only the Japanese characters that the site uses.
+const shipporiJapanese = localFont({
+  src: "./fonts/shippori-mincho-b1-800-japanese.woff2",
+  weight: "800",
+  variable: "--font-shippori-japanese",
 });
 
 const zen = localFont({
@@ -22,14 +29,6 @@ const zen = localFont({
     { path: "./fonts/zen-kaku-gothic-new-700-latin.woff2", weight: "700" },
   ],
   variable: "--font-zen",
-});
-
-// Holds only the decorative characters 水 炎 力 結.
-const delaMarks = localFont({
-  src: "./fonts/dela-gothic-one-marks.woff2",
-  weight: "400",
-  variable: "--font-dela-marks",
-  preload: false,
 });
 
 const title = `${site.name}, ${site.jobTitle}`;
@@ -44,13 +43,13 @@ export const metadata: Metadata = {
   robots: siteUrl ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#0b0c10" };
+export const viewport: Viewport = { themeColor: "#0c0b0d" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${dela.variable} ${zen.variable} ${delaMarks.variable}`}
+      className={`${shippori.variable} ${shipporiJapanese.variable} ${zen.variable}`}
       // LOADING_SCRIPT adds an attribute here before React starts.
       suppressHydrationWarning
     >

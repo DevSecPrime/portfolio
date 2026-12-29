@@ -5,7 +5,7 @@ test.describe("the loader", () => {
   test("shows real progress, then opens the page", async ({ page }) => {
     let release = () => {};
     const isReleased = new Promise<void>((resolve) => (release = resolve));
-    await page.route(/crossed-arms/, async (route) => {
+    await page.route(/aryan-hero/, async (route) => {
       await isReleased;
       await route.continue();
     });
@@ -25,7 +25,7 @@ test.describe("the loader", () => {
   });
 
   test("opens when a picture fails, and hides the broken picture", async ({ page }) => {
-    await page.route(/crossed-arms/, (route) => route.abort());
+    await page.route(/aryan-hero/, (route) => route.abort());
     await page.goto("/");
 
     await expect(page.getByRole("progressbar")).toHaveCount(0);
@@ -34,7 +34,7 @@ test.describe("the loader", () => {
   });
 
   test("opens after its time limit when a picture never arrives", async ({ page }) => {
-    await page.route(/crossed-arms/, () => {});
+    await page.route(/aryan-hero/, () => {});
     await page.goto("/", { waitUntil: "commit" });
 
     await expect(page.getByRole("progressbar")).toBeVisible();
@@ -45,38 +45,36 @@ test.describe("the loader", () => {
     await page.route(/\.js(\?|$)/, (route) => route.abort());
     await page.goto("/", { waitUntil: "commit" });
 
-    await expect(page.locator(".preloader")).toBeHidden({ timeout: 15_000 });
+    await expect(page.locator(".loader")).toBeHidden({ timeout: 15_000 });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
-  test("returns when opening a project page from the home page", async ({ page }) => {
+  test("does not return when moving around the site", async ({ page }) => {
     await page.goto("/");
     const loader = page.getByRole("progressbar");
     await expect(loader).toHaveCount(0);
+    // Records whether the loader ever comes back, however short.
+    await page.evaluate(() => {
+      new MutationObserver(() => (document.title = "loader came back")).observe(
+        document.documentElement,
+        { attributeFilter: ["data-loading"] },
+      );
+    });
 
-    await page.getByRole("link", { name: "See SIMO" }).click();
-    await expect(loader).toBeVisible({ timeout: 3_000 });
-    await expect(page.getByRole("heading", { level: 1, name: "SIMO" })).toBeVisible();
-    await expect(loader).toHaveCount(0);
-  });
-
-  test("returns when moving between sections in the menu", async ({ page }) => {
-    await page.goto("/");
-    const loader = page.getByRole("progressbar");
-    await expect(loader).toHaveCount(0);
-
-    const menu = page.getByRole("navigation", { name: "Main" });
-    await menu.getByRole("link", { name: "Projects" }).click();
-    await expect(loader).toBeVisible({ timeout: 3_000 });
-    await expect(loader).toHaveCount(0, { timeout: 15_000 });
-    await expect(page).toHaveURL("/#projects");
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Projects" })
+      .click();
+    await page.getByRole("link", { name: "See Drive2Deliver" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Drive2Deliver" })).toBeVisible();
+    await expect(page).not.toHaveTitle("loader came back");
   });
 });
 
 test.describe("the neon doodle", () => {
   test("follows the mouse, fades away and lets clicks through", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".preloader")).toHaveCount(0);
+    await expect(page.locator(".loader")).toBeHidden();
 
     // Repeated, because the trail fades quickly and a slow machine may look too late.
     await expect

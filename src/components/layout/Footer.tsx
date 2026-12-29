@@ -1,27 +1,19 @@
-import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink-line bg-ink py-8 text-muted">
-      <Container>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-          <div className="relative size-16 shrink-0 overflow-hidden border-2 border-paper/20 bg-ink-raised">
-            <Image
-              src="/images/aryan-crossed-arms.webp"
-              alt=""
-              width={200}
-              height={336}
-              sizes="4rem"
-              className="absolute top-0 left-1/2 h-[130%] w-auto max-w-none -translate-x-1/2 object-cover object-top"
-            />
-          </div>
-          <p className="text-sm leading-relaxed sm:text-base">
-            {site.fullName}, {site.jobTitle}
-          </p>
-        </div>
+    <footer className="overflow-hidden bg-ink pt-10 text-muted">
+      <Container className="flex flex-wrap justify-between gap-x-10 gap-y-2">
+        <p>{site.jobTitle}</p>
+        <p>Surat, India</p>
       </Container>
+      <p lang="ja" className="mt-10 text-center font-japanese text-xl text-vermilion sm:text-2xl">
+        {site.japaneseName}
+      </p>
+      <p className="mt-1 pb-[0.12em] text-center font-display text-[15.2vw] leading-[1.05] tracking-[-0.03em] whitespace-nowrap text-paper">
+        {site.name}
+      </p>
     </footer>
   );
 }
